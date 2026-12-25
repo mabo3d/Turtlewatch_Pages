@@ -1,0 +1,52 @@
+/* Turtlewatch Industrial Scientific UI – version 1.0; SPEC §2.1.
+   Roles describe interfaces, never clinical results. Local system fonts only. */
+:root {
+  color-scheme: dark;
+  --bg: #10171e;
+  --panel: #1b2631;
+  --surface: #141e27;
+  --field: #121b24;
+  --raised: #243441;
+  --line: #41505d;
+  --control-line: #74899c;
+  --accent: #3599dc;
+  --cyan: #66d3e2;
+  --text: #e9eef4;
+  --muted: #a3b4c4;
+  --positive: #9ac983;
+  --warn: #e5ac45;
+  --critical: #ff9a9a;
+  --primary-bg: #164c70;
+  --active-bg: #203c50;
+  --warning-bg: #322b20;
+  --error-bg: #38252d;
+  --positive-bg: #22362e;
+  --shadow: 0 12px 32px #0003;
+  --radius: 10px;
+  --control-radius: 8px;
+  --border: 1px;
+  --xs: 4px;
+  --sm: 8px;
+  --md: 12px;
+  --gap: 16px;
+  --space: 24px;
+  --card-pad: 20px;
+  --touch: 44px;
+  --nav-width: 218px;
+  --font: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Consolas,monospace;
+  --font-small: .875rem;
+  --font-title: clamp(1.5rem,3vw,2.1rem);
+  --font-section: 1.125rem;
+  --font-value: clamp(1.5rem,2.9vw,2rem);
+  font: 16px/1.5 var(--font);
+}
+@media (max-width: 520px) {
+  :root { --space: 14px; --gap: 12px; --card-pad: 14px; }
+}
+:root {
+ --chart-actual: #14b8a6;
+ --chart-trend: #8b7ee8;
+ --chart-forecast: #e5a545;
+ --chart-curve-width: 1.4px;
+}

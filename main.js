@@ -1,0 +1,82 @@
+import {initAnalysis} from './analysis/ui.js';
+import {initSimulation} from './simulation/ui.js';
+import {initCalendar} from './calendar/ui.js';
+import {initContext} from './context/ui.js';
+import {initTreatment} from './treatment/ui.js';
+import {initDaily} from './daily/ui.js';
+import {initPreferences} from './ui/preferences-ui.js';
+import {initHelp} from './ui/help-ui.js';
+import {initShell,setStatus} from './ui/components.js';
+import {initArchive} from './lab/archive-ui.js';
+import {initStructuredImport} from './lab/import-ui.js';
+import {initManualLab} from './lab/manual-ui.js';
+import {initBackup} from './core/backup-ui.js';
+import {initLab} from './lab/ui.js';
+import {makeTestRecord} from './core/contracts.js';
+import {exists,initialize,unlock} from './core/vault.js';
+const $=id=>document.getElementById(id);
+const modules=['Hauptdashboard','Tagesdokumentation','Befindenserfassung','Symptomverfolgung','Kalender','Dreimonatsverlauf','Medikamente','Supplementierung','Einflussfaktoren','Labor-Datenintegration','Befunderkennung','OCR/PDF','Parameterkatalog','Befundarchiv','Laboranalyse','Physiologische Simulation','Prognose','Prognosearchiv','Ist-Soll-Abweichung','Adaptives Lernen','Datenqualität','Wissensdatenbank','Modellversionierung','Import/Export','Backup/Restore','Einstellungen/Profile','Modulhilfe','PWA/Updates'];
+let session=null,hasVault=false,busy=false,epoch=0,lastActivity=Date.now(),failedAt=0;
+function route(){
+  const target=location.hash.slice(1)||'dashboard';const valid=['dashboard','daily','calendar','treatment','context','vault','lab','structured-lab','manual-lab','archive-lab','analysis','simulation','backup','modules','settings'].includes(target)?target:'dashboard';
+  document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==valid);
+  document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+valid?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+window.addEventListener('hashchange',route);route();initShell();
+initLab();
+initManualLab();
+initStructuredImport();
+initArchive();
+initBackup();
+initPreferences();
+initDaily();
+initCalendar();
+initTreatment();
+initContext();
+initAnalysis();
+initSimulation();
+initHelp();
+for(const name of modules){const el=document.createElement('article'),title=document.createElement('h2'),state=document.createElement('span');title.textContent=name;state.textContent=name==='Physiologische Simulation'?'SARAH · synthetischer Forschungsbetrieb':name==='Laboranalyse'?'Technischer Testbetrieb · Fachprüfung offen':['Hauptdashboard','Tagesdokumentation','Befindenserfassung','Symptomverfolgung','Medikamente','Supplementierung','Einflussfaktoren','Einstellungen/Profile','Modulhilfe','PWA/Updates','Labor-Datenintegration','Befunderkennung','OCR/PDF','Parameterkatalog','Backup/Restore','Import/Export','Laboranalyse'].includes(name)?'Grundgerüst · nicht abgenommen':'Geplant';el.append(title,state);$('module-list').append(el);}
+function renderAuth(){
+  $('auth').hidden=!!session;$('vault-open').hidden=!session;$('lock').hidden=!session;$('vault-status').textContent=session?'Testtresor geöffnet':'Gesperrt';
+  $('auth-title').textContent=hasVault?'Testtresor entsperren':'Testtresor initialisieren';$('auth-button').textContent=hasVault?'Entsperren':'Testtresor anlegen';
+}
+function lock(){epoch++;session?.lock();session=null;$('passphrase').value='';$('demo-result').textContent='';setStatus($('vault-message'),'');renderAuth();}
+$('lock').onclick=lock;
+window.addEventListener('hashchange',async()=>{if(location.hash!=='#vault'){if(session)lock();return;}if(!session){try{hasVault=await exists();renderAuth();}catch{}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)lock();});
+for(const event of ['pointerdown','keydown','input'])document.addEventListener(event,()=>lastActivity=Date.now(),{passive:true});
+setInterval(()=>{if(session&&Date.now()-lastActivity>300000)lock();},1000);
+$('auth-form').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;if(Date.now()-failedAt<1500){setStatus($('vault-message'),'Bitte kurz warten.','warning');return;}
+  const pass=$('passphrase').value;$('passphrase').value='';busy=true;$('auth-button').disabled=true;const generation=epoch;
+  try{const next=hasVault?await unlock(pass):await initialize(pass);hasVault=true;
+    if(epoch!==generation||document.hidden){next.lock();return;}session=next;lastActivity=Date.now();setStatus($('vault-message'),'');renderAuth();
+  }catch(e){failedAt=Date.now();setStatus($('vault-message'),e.message,'error');try{hasVault=await exists();}catch{}renderAuth();}
+  finally{busy=false;$('auth-button').disabled=false;}
+};
+async function demo(save){
+  if(!session||busy)return;busy=true;const generation=epoch,s=session;$('save-demo').disabled=$('read-demo').disabled=true;
+  try{let r=await s.read();if(save){r=makeTestRecord('Synthetischer Testwert',r);await s.save(r,r.revision-1);}
+    if(generation===epoch)$('demo-result').textContent=r?'Testwert: '+r.payload+' · Revision '+r.revision:'Noch kein Datensatz vorhanden.';
+  }catch(e){if(generation===epoch)$('demo-result').textContent=e.message;}
+  finally{busy=false;$('save-demo').disabled=$('read-demo').disabled=false;}
+}
+$('save-demo').onclick=()=>demo(true);$('read-demo').onclick=()=>demo(false);
+$('origin').textContent=location.origin;
+$('request-persist').onclick=async()=>{try{$('persistent').textContent=await navigator.storage?.persist?.()?'Vom Browser zugesagt':'Nicht zugesagt / nicht verfügbar';}catch{$('persistent').textContent='Anfrage fehlgeschlagen';}};
+async function verify(){
+  const worker=navigator.serviceWorker?.controller;if(!worker){$('offline').textContent='Offline-Cache noch nicht aktiv';return;}
+  try{const result=await new Promise((resolve,reject)=>{const c=new MessageChannel(),timer=setTimeout(()=>{c.port1.close();reject(Error());},3000);c.port1.onmessage=e=>{clearTimeout(timer);c.port1.close();resolve(e.data);};worker.postMessage('verify-shell',[c.port2]);});
+    setStatus($('offline'),result.ok?'App-Shell offline bereit':'App-Ressourcen unvollständig',result.ok?'success':'error');
+  }catch{setStatus($('offline'),'Offline-Status nicht verifiziert','warning');}
+}
+$('refresh-cache').onclick=verify;
+(async()=>{try{hasVault=await exists();renderAuth();}catch(e){$('auth-button').disabled=true;setStatus($('vault-message'),e.message,'error');}
+  if(!isSecureContext||!navigator.serviceWorker){$('offline').textContent='Sicherer HTTPS-Kontext erforderlich';return;}
+  navigator.serviceWorker.addEventListener('controllerchange',verify);
+  // An installed worker can verify its complete local cache without waiting
+  // for a network-dependent registration/update on an offline reload.
+  if(navigator.serviceWorker.controller){await verify();if(!navigator.onLine)return;}
+  try{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;await verify();}catch{if(navigator.serviceWorker.controller)await verify();else setStatus($('offline'),'Offline-Installation fehlgeschlagen','error');}
+})();

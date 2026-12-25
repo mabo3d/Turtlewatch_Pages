@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10171e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Turtlewatch – Entwicklung</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <button class="skip" id="skip-main">Zum Inhalt</button>
+  <header class="topbar"><a class="brand" href="#dashboard"><img src="./assets/icon-192.png" alt="" width="42" height="42"><span>Turtlewatch<small>HASHIMOTO</small></span></a><div class="status"><span id="offline" role="status">Offline-Ressourcen werden geprüft</span><button id="lock" hidden>Sperren</button></div></header>
+  <div class="layout">
+    <nav id="nav" aria-label="Hauptnavigation">
+      <a href="#simulation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4 13l4-7 7 11 5-9"/></svg><span>SARAH Simulation</span></a>
+      <a href="#dashboard"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Übersicht</span></a><a href="#daily"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 15h8"/></svg><span>Tagesdoku</span></a><a href="#calendar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 4h2"/></svg><span>Kalender</span></a><a href="#treatment"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="8" rx="4"/><path d="M12 8v8"/></svg><span>Therapie</span></a><a href="#context"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/></svg><span>Kontext</span></a><a href="#vault"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Datentresor</span></a><a href="#lab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v7L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10"/></svg><span>Laborimport</span></a><a href="#structured-lab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3h10l5 5v13H4zM14 3v6h5M8 13h7M8 17h7"/></svg><span>Dateiimport</span></a><a href="#manual-lab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19h18M5 16v-5M10 16V4M15 16V8M20 16v-3"/></svg><span>Laborwerte</span></a><a href="#archive-lab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v12h14V9M10 13h4"/></svg><span>Befundarchiv</span></a><a href="#analysis"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4 16l5-6 5 3 6-9"/></svg><span>Laboranalyse</span></a><a href="#backup"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 13v7h14v-7M12 3v13M7 11l5 5 5-5"/></svg><span>Sicherung</span></a><a href="#modules"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/></svg><span>Module</span></a><a href="#settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--surface)"/><circle cx="15" cy="12" r="2" fill="var(--surface)"/><circle cx="10" cy="18" r="2" fill="var(--surface)"/></svg><span>Einstellungen</span></a>
+    </nav>
+    <main id="main" tabindex="-1">
+      <noscript>Für die lokale Anwendung muss JavaScript aktiviert sein.</noscript>
+      <section id="simulation" class="view" hidden>
+        <div class="heading"><h1>SARAH Simulation</h1><button data-help="simulation">Hilfe</button></div>
+        <p class="notice">Synthetischer Forschungsbetrieb. Parameter sind explizite Szenarioannahmen. Keine validierte individuelle Prognose oder Therapieentscheidung.</p>
+        <article class="card"><h2>Lokaler Tresor</h2>
+          <label for="sim-pass">Passphrase</label><input id="sim-pass" type="password" autocomplete="off">
+          <label><input id="sim-fiction" type="checkbox"> Ausschließlich vollständig erfundene Daten verwenden</label>
+          <button id="sim-unlock">Öffnen / initialisieren</button><button id="sim-lock" hidden>Sperren</button>
+        </article>
+        <p id="sim-status" role="status" aria-live="polite"></p>
+        <div id="sim-work" hidden>
+          <article class="card"><h2>Szenario</h2>
+            <label for="sim-profiles">Fiktives Profil</label><select id="sim-profiles"></select><button id="sim-profile-new">Fiktives Testprofil anlegen</button>
+            <label for="sim-label">Bezeichnung</label><input id="sim-label" maxlength="100">
+            <label for="sim-input">Synthetische Eingaben (JSON)</label><textarea id="sim-input" rows="18" spellcheck="false" aria-describedby="sim-format"></textarea>
+            <details id="sim-format"><summary>Eingabeformat</summary><p>Alle Zahlen im folgenden Beispiel sind willkürliche Testwerte, keine medizinischen Vorgaben. Zeit in Stunden; initial: fT4, fT3, TSH. Optionale systemicInputs: startHour, endHour, U4, U3, source. Optionale oralDoses: hour, massMicrograms, massBasis (levothyroxine-sodium-anhydrous), bioavailability, absorptionRatePerHour, measurementScale, source. Optionale ranges je FT4/FT3/TSH: lower, upper, unit, source.</p><pre>{"dataClass":"synthetic","parameters":{"A":1,"B":1,"C":1,"L":1,"k3":1,"D":2.5,"alpha4":1,"alpha3":1,"tau":1,"K":1},"initial":[0.7,0.8,1.2],"durationHours":4,"stepHours":0.05}</pre></details>
+            <button id="sim-calculate">Berechnen</button>
+            <label><input id="sim-confirm" type="checkbox"> Berechneten synthetischen Lauf speichern</label><button id="sim-save">Verschlüsselt speichern</button>
+            <label for="sim-history">Gespeicherte Läufe</label><select id="sim-history"></select><button id="sim-load">Laden</button>
+          </article>
+          <article class="card"><h2>Modellstruktur R-M0</h2><p>Systemische T4-Eingänge / orale Aufnahme → fT4 → Konversion → fT3; TSH stimuliert beide Produktionszweige, fT4 und fT3 wirken auf den TSH-Regelzweig zurück.</p>
+            <svg viewBox="0 0 600 190" role="img" aria-label="TSH stimuliert T4 und T3. T4 wird zu T3 konvertiert. T4 und T3 hemmen den TSH-Regelzweig." width="100%"><defs><marker id="sim-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="cyan"/></marker></defs><g fill="none" stroke="cyan" stroke-width="2"><rect x="20" y="90" width="100" height="45"/><rect x="245" y="10" width="100" height="45"/><rect x="470" y="90" width="100" height="45"/><path d="M245 45L120 95" marker-end="url(#sim-arrow)"/><path d="M345 45L470 95" marker-end="url(#sim-arrow)"/><path d="M120 115H470" marker-end="url(#sim-arrow)"/><path d="M70 90V25H245" marker-end="url(#sim-arrow)"/><path d="M520 135V165H400V35H345" marker-end="url(#sim-arrow)"/></g><g fill="currentColor" font-size="16"><text x="45" y="118">fT4</text><text x="268" y="39">TSH</text><text x="496" y="118">fT3</text><text x="170" y="83">+</text><text x="405" y="83">+</text><text x="245" y="106">Konversion</text><text x="155" y="20">−</text><text x="400" y="183">− Rückkopplung</text></g></svg>
+          </article>
+          <div id="sim-result"></div>
+        </div>
+      </section>
+      <section id="dashboard" class="view">
+        <div class="heading"><div><p class="eyebrow">Lokale Entwicklungsumgebung</p><h1>Übersicht</h1></div><button data-help="dashboard"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/></svg>Hilfe</button></div>
+        <div class="notice">Entwicklungsversion – ausschließlich synthetische Testdaten. Noch nicht für persönliche Gesundheitsdaten freigegeben.</div>
+        <div class="cards">
+          <article class="card"><h2>Datenschutz</h2><strong id="vault-status">Gesperrt</strong><p>Lokaler Datentresor</p><a class="action" href="#vault">Datentresor öffnen</a></article>
+          <article class="card"><h2>Tagesbefinden</h2><strong>Testbetrieb</strong><p>Einzelbewertungen und separat bestätigte Tageswerte.</p><a class="action" href="#daily">Tagesdokumentation öffnen</a></article>
+          <article class="card"><h2>Laborwerte</h2><strong>Testbetrieb</strong><p>Bestätigte synthetische Messungen im Befundarchiv.</p><a class="action" href="#archive-lab">Befundarchiv öffnen</a></article>
+        </div>
+        <article class="card"><h2>Verlauf</h2><div class="empty"><p>Verlaufsansicht noch nicht verfügbar.</p><span>Die Verlaufsansicht wird in Phase 07 integriert.</span></div></article>
+      </section>
+      <section id="daily" class="view" hidden>
+        <div class="heading"><h1>Tagesdokumentation</h1><button data-help="daily"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/></svg>Hilfe</button></div>
+        <div class="notice">Ausschließlich fiktive Testdaten. Subjektive Bewertung, keine medizinische Skala.</div>
+        <article class="card"><h2>Verschlüsselter Tresor</h2><label for="dy-pass">Test-Passphrase</label><input id="dy-pass" type="password" autocomplete="off" minlength="12"><label class="check"><input id="dy-fiction" type="checkbox"> Ausschließlich fiktive Daten</label><button id="dy-unlock" class="primary">Öffnen</button>
+        <div id="dy-work" hidden><button id="dy-lock">Sperren</button><label for="dy-profile">Fiktives Profil</label><select id="dy-profile"></select><button id="dy-profile-new">Testprofil anlegen</button></div><p id="dy-status" role="status" class="ui-feedback"></p></article>
+        <div id="dy-profile-work" hidden>
+          <article class="card"><h2>Einzelbeobachtungen</h2><p id="dy-count" role="status"></p><button id="dy-new" class="primary">Neue Beobachtung</button><label for="dy-drafts">Ungesicherte Bestätigung – gespeicherte Entwürfe</label><select id="dy-drafts"></select><button id="dy-load">Entwurf öffnen</button>
+          <div id="dy-editor" hidden><div class="lab-fields">
+            <label>Beobachtungsdatum<input id="dy-date" type="date"></label><label>Lokale Uhrzeit<input id="dy-time" type="time"></label><label>UTC-Abweichung (Minuten, z. B. +60)<input id="dy-offset" type="number" min="-840" max="840" step="1"></label>
+            <label>Gesamtbefinden<select id="dy-mood"><option value="">Nicht ausgewählt</option><option value="1">😞 Sehr schlecht</option><option value="2">🙁 Schlecht</option><option value="3">😐 Durchschnittlich</option><option value="4">🙂 Gut</option><option value="5">😄 Sehr gut</option></select></label></div><label for="dy-note">Besondere Beobachtungen (optional)</label><textarea id="dy-note" maxlength="2000" rows="3"></textarea><p id="dy-draft-state" role="status"></p>
+          <div class="actions"><button id="dy-save">Entwurf speichern</button><button id="dy-discard">Entwurf verwerfen</button></div><label class="check"><input id="dy-confirm" type="checkbox"> Datum, Uhrzeit, UTC-Abweichung und Bewertung geprüft</label><button id="dy-commit" class="primary">Einzelbeobachtung bestätigen</button></div></article>
+          <article class="card"><h2>Bestätigte Beobachtungen und Historie</h2><label for="dy-observations">Einzelbeobachtung</label><select id="dy-observations"></select><div class="actions"><button id="dy-edit">Korrekturentwurf erstellen</button><button id="dy-details">Historie ansehen</button></div></article>
+          <article class="card"><h2>Tagesdatum und manuelle Altbewertung (D022)</h2><p>Alte manuelle Bewertung bleibt nachvollziehbar; D024-Tageswerte im folgenden Bereich haben im Kalender Vorrang. Datum gilt für beide Bereiche.</p><label for="dy-summary-date">Kalendertag</label><input id="dy-summary-date" type="date"><p id="dy-summary-state" role="status"></p><label for="dy-summary-mood">Tagesbewertung</label><select id="dy-summary-mood"><option value="">Nicht ausgewählt</option><option value="1">😞 Sehr schlecht</option><option value="2">🙁 Schlecht</option><option value="3">😐 Durchschnittlich</option><option value="4">🙂 Gut</option><option value="5">😄 Sehr gut</option></select><label for="dy-summary-note">Begründung / Notiz (optional)</label><textarea id="dy-summary-note" rows="2" maxlength="2000"></textarea><label class="check"><input id="dy-summary-confirm" type="checkbox"> Separaten Tageswert ausdrücklich bestätigen</label><div class="actions"><button id="dy-summary-save" class="primary">Tageswert speichern</button><button id="dy-summary-history">Tageswerthistorie ansehen</button></div></article>
+          <article class="card"><h2>Gewichteter Tageswert · TW-DAILY-WEIGHTED v1.0</h2><p>Datum oben wählen. Rangfolge der bestätigten Symptombeobachtungen festlegen; Wohlfühl-Faktor und medizinisches Potenzial sind getrennt. Medizinisches Potenzial: nicht bewertet.</p>
+            <button id="wt-rank-day">Rangfolge dieses Tages öffnen</button>
+            <label>Ungeeignete Beobachtung (optional)<select id="wt-candidate"></select></label><label>Ausschlussgrund<input id="wt-exclude-reason" maxlength="300"></label><button id="wt-exclude">Begründet ausschließen</button><label>Ausgeschlossene Beobachtungen<select id="wt-excluded"></select></label><button id="wt-include">Wieder einbeziehen</button>
+            <button id="wt-calculate" class="primary">Vorschlag berechnen und sichern</button><div id="wt-proposal" role="status"></div><div id="wt-rows" class="daily-history"></div>
+            <label>Übernahmeart<select id="wt-mode"><option value="accepted">Vorschlag unverändert annehmen</option><option value="corrected">Vorschlag korrigieren</option><option value="manual">Manueller Tageswert</option></select></label><label>Endwert (1,00–5,00)<input id="wt-value" inputmode="decimal" maxlength="4"></label><label>Begründung (Korrektur oder manuell erforderlich)<input id="wt-reason" maxlength="500"></label><label class="check"><input id="wt-confirm" type="checkbox"> Tageswert ausdrücklich bestätigen</label><button id="wt-save" class="primary">Bestätigten Tageswert speichern</button><p id="wt-confirmed" role="status"></p><button id="wt-history-open">Berechnungs- und Bestätigungshistorie</button><div id="wt-history" class="daily-history"></div>
+          </article>
+
+          <article class="card"><h2>Symptom- und Beobachtungskatalog</h2><p>Lokale, frei erweiterbare Bezeichnungen. Medizinisches Potenzial: nicht bewertet.</p>
+            <label for="sy-quick">Schnellwahl persönlicher Favoriten</label><select id="sy-quick"></select><label for="sy-search">Katalog durchsuchen</label><input id="sy-search" type="search"><label for="sy-catalog">Katalogeintrag wählen</label><select id="sy-catalog"></select>
+            <div class="actions"><button id="sy-catalog-new">Neu</button><button id="sy-catalog-edit">Bearbeiten</button><button id="sy-catalog-history">Historie</button></div>
+            <label for="sy-starter">Allgemeine Benennungsvorlage (optional)</label><select id="sy-starter"></select><label for="sy-name">Individuelle Bezeichnung</label><input id="sy-name" maxlength="100"><label for="sy-category">Kategorie (optional)</label><input id="sy-category" maxlength="80"><label for="sy-description">Beschreibung (optional)</label><textarea id="sy-description" maxlength="1000" rows="2"></textarea><label><input id="sy-favorite" type="checkbox"> Als persönlichen Favoriten anzeigen</label><button id="sy-catalog-save" class="primary">Katalogeintrag speichern</button>
+          </article>
+          <article class="card"><h2>Fortlaufende Episoden</h2><label for="sy-episodes">Episode wählen</label><select id="sy-episodes"></select><div class="actions"><button id="sy-ep-new">Neue Episode</button><button id="sy-ep-edit">Korrigieren</button><button id="sy-ep-history">Verlauf / Historie</button></div>
+            <p>Katalogeintrag oben wählen. Jede neue Episode erhält eine eigene ID.</p><label for="sy-ep-label">Individuelle Bezeichnung (optional)</label><input id="sy-ep-label" maxlength="100"><div class="lab-fields"><label>Datum<input id="sy-ep-date" type="date"></label><label>Lokale Uhrzeit<input id="sy-ep-time" type="time"></label><label>UTC-Abweichung (Minuten)<input id="sy-ep-offset" type="number" min="-840" max="840" step="1"></label></div><label for="sy-ep-body">Körperstelle (optional)</label><input id="sy-ep-body" maxlength="150"><label for="sy-ep-trigger">Vermuteter Auslöser (optional)</label><input id="sy-ep-trigger" maxlength="300"><label for="sy-ep-description">Beschreibung (optional)</label><textarea id="sy-ep-description" maxlength="1000" rows="2"></textarea><label for="sy-ep-previous">Frühere abgeschlossene Episode (optional)</label><select id="sy-ep-previous"></select><label><input id="sy-ep-confirm" type="checkbox"> Angaben geprüft</label><button id="sy-ep-save" class="primary">Episode bestätigen</button>
+          </article>
+          <article class="card"><h2>Einmalige / fortlaufende Beobachtung</h2><label for="sy-observations">Gespeicherte Beobachtung wählen</label><select id="sy-observations"></select><div class="actions"><button id="sy-obs-new">Neu</button><button id="sy-obs-edit">Korrigieren</button><button id="sy-obs-history">Historie</button></div><label for="sy-obs-episode">Episode (leer = einmalig)</label><select id="sy-obs-episode"></select><p>Katalogeintrag oben wählen; bei Episode wird er übernommen.</p>
+            <label for="sy-obs-label">Bezeichnung (optional)</label><input id="sy-obs-label" maxlength="100"><div class="lab-fields"><label>Datum<input id="sy-obs-date" type="date"></label><label>Lokale Uhrzeit<input id="sy-obs-time" type="time"></label><label>UTC-Abweichung (Minuten)<input id="sy-obs-offset" type="number" min="-840" max="840" step="1"></label><label>Zustandsveränderung<select id="sy-obs-change"><option value="">Nicht dokumentiert</option><option value="improved">Verbessert</option><option value="unchanged">Unverändert</option><option value="worsened">Verschlechtert</option><option value="resolved">Beschwerdefrei</option></select></label><label>Intensität<select id="sy-obs-intensity"><option value="">Nicht erhoben</option><option value="mild">Leicht</option><option value="moderate">Mittel</option><option value="strong">Stark</option></select></label><label>Wohlfühl-Faktor<select id="sy-obs-factor"><option value="">Nicht erhoben</option><option value="1">Sehr negativ</option><option value="2">Negativ</option><option value="3">Neutral</option><option value="4">Positiv</option><option value="5">Sehr positiv</option></select></label></div>
+            <label for="sy-obs-body">Körperstelle (optional)</label><input id="sy-obs-body" maxlength="150"><label for="sy-obs-trigger">Vermuteter Auslöser (optional)</label><input id="sy-obs-trigger" maxlength="300"><label for="sy-obs-note">Ergänzende Beobachtung (optional)</label><textarea id="sy-obs-note" maxlength="2000" rows="3"></textarea><p>„Beschwerdefrei“ beendet ausschließlich die zugeordnete Episode. Intensität und Wohlfühl-Faktor bleiben unabhängig.</p><label><input id="sy-obs-confirm" type="checkbox"> Angaben bzw. Entfernung ausdrücklich bestätigen</label><div class="actions"><button id="sy-obs-save" class="primary">Beobachtung bestätigen</button><button id="sy-obs-remove">Aus Tagesbestand entfernen</button></div><p id="sy-editor-state" role="status"></p>
+          </article>
+          <article class="card"><h2>Symptome des Tages und Prioritäten</h2><label for="sy-day">Kalendertag</label><input id="sy-day" type="date"><div id="sy-day-list"></div><label for="sy-rank">Persönliche Reihenfolge (oberster Eintrag höchster Einfluss)</label><select id="sy-rank" size="5"></select><div class="actions"><button id="sy-rank-up">Nach oben</button><button id="sy-rank-down">Nach unten</button></div><label><input id="sy-rank-confirm" type="checkbox"> Rangfolge ausdrücklich bestätigen</label><div class="actions"><button id="sy-rank-save" class="primary">Tagesrangfolge speichern</button><button id="sy-rank-history">Rangfolgehistorie</button></div><p id="sy-rank-state" role="status"></p><p id="sy-quality"></p></article>
+          <article class="card"><h2>Symptomdetails und Revisionshistorie</h2><button id="sy-detail-open">Detail-Popup öffnen</button><dialog id="sy-detail-dialog" aria-labelledby="sy-detail-title"><div class="heading"><h2 id="sy-detail-title">Symptomdetails</h2><button id="sy-detail-close">Schließen</button></div><div id="sy-detail-content" class="daily-history"></div></dialog><div id="sy-history" class="daily-history" aria-live="polite"></div></article>
+<article class="card"><h2>Revisionsdetails</h2><div id="dy-history" class="daily-history" aria-live="polite"></div></article>
+        </div>
+      </section>
+      <section id="calendar" class="view" hidden>
+        <div class="heading"><h1>Kalender</h1><button data-help="calendar">Hilfe</button></div>
+        <article class="card"><h2>Verschlüsselter Tresor</h2><label>Test-Passphrase<input id="cal-pass" type="password" autocomplete="off"></label><label class="check"><input id="cal-fiction" type="checkbox"> Ausschließlich fiktive Daten</label><button id="cal-unlock" class="primary">Öffnen</button><p id="cal-status" role="status"></p></article>
+        <div id="cal-work" hidden><article class="card"><button id="cal-lock">Sperren</button><label>Fiktives Profil<select id="cal-profile"></select></label><button id="cal-profile-new">Testprofil anlegen</button></article>
+          <div id="cal-profile-work" hidden><article class="card"><div class="lab-fields"><label>Ansicht<select id="cal-view"><option value="month">Monat</option><option value="week">Woche</option><option value="day">Tag</option></select></label><label>Ausgewähltes Datum<input id="cal-date" type="date"></label></div><div class="actions"><button id="cal-previous">Zurück</button><button id="cal-today">Heute</button><button id="cal-next">Weiter</button><button id="cal-refresh">Aktualisieren</button></div><h2 id="cal-period"></h2><p id="cal-notice"></p><div id="cal-board" class="calendar-board"></div><div id="cal-legend"></div></article><div id="cal-day-list"></div><article id="cal-chart-card" class="card" hidden><h2>Dreimonatiger Verlauf</h2><p id="cal-chart-caption">Subjektive Tageswerte · keine medizinische Prognose</p><div class="chart-frame"><div class="chart-y-axis" aria-hidden="true"><span>Sehr gut</span><span>Gut</span><span>Durchschnittlich</span><span>Schlecht</span><span>Sehr schlecht</span></div><div id="cal-chart" class="chart-scroll" aria-label="Horizontal scrollbar: Drei Kalendermonate"></div></div><p class="muted" id="cal-chart-status"></p><h3>Ansicht</h3><div class="actions chart-switches"><button id="cal-layer-actual" aria-pressed="true"><span class="chart-key key-actual"></span>Tagesbefinden</button><button id="cal-layer-trend" aria-pressed="true"><span class="chart-key key-trend"></span>7-Tage-Trend</button><button id="cal-layer-forecast" aria-pressed="false"><span class="chart-key key-forecast"></span>Erwartungsverlauf</button><button id="cal-layer-deviation" aria-pressed="false"><span class="chart-key key-deviation"></span>Abweichungsbereich</button><button id="cal-layer-uncertainty" aria-pressed="false"><span class="chart-key key-uncertainty"></span>Prognoseunsicherheit</button></div><p>Trend: mindestens 4 von 7 bestätigten Tagen. D022-Altwerte sind als offene Punkte erkennbar; D024 hat Vorrang. Antippen zeigt Datenart, Wert und Quellen. Fehlende Werte bleiben Lücken.</p></article></div>
+        </div><dialog id="cal-detail" aria-labelledby="cal-detail-title"><h2 id="cal-detail-title">Eintragsdetails</h2><div id="cal-detail-body"></div><button id="cal-detail-close">Schließen</button></dialog>
+      </section>
+      <section id="treatment" class="view" hidden>
+        <div class="heading"><h1>Medikamente und Supplemente</h1><button data-help="treatment"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/></svg>Hilfe</button></div>
+        <div class="notice">Ausschließlich fiktive Testdaten. Dokumentation, keine Therapie- oder Dosierungsempfehlung. Plan ist nicht gleich tatsächlicher Einnahme.</div>
+        <article class="card"><h2>Verschlüsselter Tresor</h2><label>Test-Passphrase<input id="tr-pass" type="password" autocomplete="off"></label><label class="check"><input id="tr-fiction" type="checkbox"> Ausschließlich fiktive Daten</label><button id="tr-unlock" class="primary">Öffnen</button><div id="tr-work" hidden><button id="tr-lock">Sperren</button><label>Fiktives Profil<select id="tr-profile"></select></label><button id="tr-profile-new">Testprofil anlegen</button></div><p id="tr-status" class="ui-feedback" role="status"></p></article>
+        <div id="tr-profile-work" hidden><article class="card"><h2>Verschlüsselte Entwürfe</h2><label>Entwurf<select id="tr-drafts"></select></label><div class="actions"><button id="tr-draft-reopen">Öffnen</button><button id="tr-draft-save">Offene Formulare sichern</button><button id="tr-draft-discard">Entwurf verwerfen</button></div><p id="tr-draft-status" role="status"></p></article>
+          <article class="card"><h2>Präparatekatalog</h2><label>Präparat<select id="tr-products"></select></label><div class="actions"><button id="tr-product-new" class="primary">Neues Präparat</button><button id="tr-product-edit">Bearbeiten</button><button id="tr-product-history">Historie</button></div>
+          <div id="tr-product-editor" hidden><div class="lab-fields"><label>Art<select id="tr-category"><option value="medication">Medikament</option><option value="supplement">Supplement</option></select></label><label>Produktname<input id="tr-name" maxlength="120"></label><label>Wirkstoff / Inhaltsstoff (optional)<input id="tr-substance" maxlength="200"></label><label>Darreichungsform / Stärke laut Quelle (optional)<input id="tr-form" maxlength="100"></label></div><label>Notiz<textarea id="tr-product-notes" maxlength="1000" rows="2"></textarea></label><label class="check"><input id="tr-product-confirm" type="checkbox"> Katalogangaben geprüft</label><button id="tr-product-save" class="primary">Präparat bestätigen</button></div></article>
+          <article class="card"><h2>Tablettenkonfiguration und Mengenrechnung</h2>
+          <p>Nur belegte gleich dosierte Teilmengen eines fiktiven Präparats. Keine Einnahmeempfehlung oder automatische Planänderung.</p>
+          <div class="lab-fields"><label>Präparat<select id="tr-tablet-product"></select></label><label>Konfiguration<select id="tr-tablet-config"></select></label></div>
+          <div class="actions"><button id="tr-tablet-new">Neue Konfiguration</button><button id="tr-tablet-edit">Korrigieren</button><button id="tr-tablet-history">Historie</button><button id="tr-tablet-withdraw">Zurückziehen</button></div>
+          <div id="tr-tablet-editor" hidden><div class="lab-fields"><label>Gültig ab<input id="tr-tablet-from" type="date"></label><label>Wirkstärke je Tablette<input id="tr-tablet-strength" inputmode="decimal" maxlength="22"></label><label>Einheit<select id="tr-tablet-unit"><option>µg</option><option>mg</option><option>g</option><option>TEST-U</option></select></label><label>Belegte gleich dosierte Teilungen (Nenner, 1 = ganz)<input id="tr-tablet-divisors" placeholder="1,2" maxlength="40"></label><label>Geprüft am<input id="tr-tablet-verified" type="date"></label><label>Quellenversion / Produktkennung<input id="tr-tablet-version" maxlength="200"></label></div><label>Quelle für Wirkstärke und Teilbarkeit<textarea id="tr-tablet-source" rows="2" maxlength="1000"></textarea></label><label class="check"><input id="tr-tablet-confirm" type="checkbox"> Präparat, Teilbarkeit und Quelle geprüft und bestätigt</label><button id="tr-tablet-save" class="primary">Konfiguration speichern</button></div>
+          <label class="check"><input id="tr-tablet-withdraw-confirm" type="checkbox"> Rücknahme ausdrücklich bestätigen</label>
+          <h3>Mengenübersicht</h3><div class="lab-fields"><label>Bezugsdatum<input id="tr-amount-date" type="date"></label><label>Vergleichseinheit<select id="tr-amount-unit"><option>µg</option><option>mg</option><option>g</option><option>TEST-U</option></select></label><label>Sollzeitraum<select id="tr-target-mode"><option value="daily">Tag</option><option value="weekly">Woche Mo–So</option></select></label><label>Vorgegebene Sollmenge (optional)<input id="tr-target-value" inputmode="decimal" maxlength="22"></label></div>
+          <button id="tr-amount-summary">Tag, Woche und Monat berechnen</button><div id="tr-amount-output" class="daily-history" aria-live="polite"></div>
+          <h3>Rechnerische Teilmengen</h3><label>Dokumentierter Tablettenanteil (Dezimalzahl oder Bruch)<input id="tr-tablet-count" maxlength="22"></label><button id="tr-tablet-forward">Wirkstoffmenge berechnen</button><div id="tr-tablet-forward-output" aria-live="polite"></div>
+          <p>Für die Rückwärtsrechnung nur bereits fachlich zugelassene Gesamtanteile je Tag eingeben (1–4 Optionen, getrennt durch Leerzeichen). Tages-Soll: eine Zeile. Wochen-Soll: sieben Zeilen Mo–So. Ein ausdrücklich erlaubter freier Tag kann als 0 eingegeben werden; höchstens ein Nulltag pro Wochenvariante.</p><label>Vorgegebene Varianten je Tag<textarea id="tr-tablet-options" rows="7" maxlength="500"></textarea></label><label class="check"><input id="tr-tablet-allowed" type="checkbox"> Alle Optionen und Zeitpunkte sind bereits fachlich zugelassen; rein rechnerischer Vergleich</label><label class="check"><input id="tr-tablet-zero" type="checkbox"> Ein freier Tag ist ausdrücklich fachlich zugelassen</label><button id="tr-tablet-compare">Abweichungen vergleichen</button><label>Rechenvariante auswählen<select id="tr-tablet-candidates"></select></label><button id="tr-tablet-select">Rechenvariante bestätigen (nur Ansicht)</button><div id="tr-tablet-result" class="daily-history" aria-live="polite"></div>
+          </article>
+          <article class="card"><h2>Geplante Einnahmeintervalle</h2><label>Planintervall<select id="tr-plans"></select></label><div class="actions"><button id="tr-plan-new" class="primary">Neues Intervall</button><button id="tr-plan-edit">Korrigieren / beenden</button><button id="tr-plan-change">Änderung ab Datum</button><button id="tr-plan-history">Historie</button><button id="tr-plan-withdraw">Zurückziehen</button></div><label class="check"><input id="tr-plan-withdraw-confirm" type="checkbox"> Rücknahme des gewählten Plans bestätigen</label>
+          <div id="tr-plan-editor" hidden><p id="tr-plan-mode"></p><label>Präparat<select id="tr-plan-product"></select></label><p>Bei exakt bekanntem Datum beide Grenzen gleich setzen. Zwei leere Beginnfelder = unbekannt; zwei leere Endfelder = offen. Ende ist der erste nicht mehr umfasste Tag.</p><div class="lab-fields"><label>Beginn frühestens<input id="tr-start-a" type="date"></label><label>Beginn spätestens<input id="tr-start-b" type="date"></label><label>Ende frühestens (exklusiv)<input id="tr-end-a" type="date"></label><label>Ende spätestens (exklusiv)<input id="tr-end-b" type="date"></label><label>Menge pro geplanter Einnahme (Tabletten auch als Bruch; leer = unbekannt)<input id="tr-dose" inputmode="decimal" maxlength="22"></label><label>Originaleinheit (nur mit Menge)<input id="tr-unit" maxlength="80"></label><label>Einnahmen pro Woche (optional)<input id="tr-frequency" type="number" min="1" max="1000" step="1"></label><label>Rhythmus, Uhrzeiten oder Wochentage (optional)<input id="tr-schedule" maxlength="500"></label></div><h3>Strukturierter Wiederholungszyklus (optional)</h3><p>Tag 1 entspricht dem Ankerdatum. Eine Zeile je geplantem Ereignis: Tag;Uhrzeit;Menge;Einheit. Leere Uhrzeit oder Menge bleibt unbekannt; Tage ohne Zeile enthalten keine geplante Einnahme. Nur dokumentierte Vorgaben eintragen.</p><div class="lab-fields"><label>Ankerdatum<input id="tr-cycle-anchor" type="date"></label><label>Zykluslänge (Tage)<input id="tr-cycle-days" type="number" min="1" max="366" step="1"></label></div><label>Zykluszeilen<textarea id="tr-cycle-rows" maxlength="10000" rows="4" placeholder="1;08:00;2;TEST-U"></textarea></label><label>Notiz / Herkunft<textarea id="tr-plan-notes" maxlength="2000" rows="2"></textarea></label><label class="check"><input id="tr-plan-confirm" type="checkbox"> Planangaben und Grenzen ausdrücklich geprüft</label><button id="tr-plan-save" class="primary">Plan bestätigen</button></div></article>
+          <article class="card"><h2>Berichtete Einnahmen</h2><label>Einzelereignis<select id="tr-intakes"></select></label><div class="actions"><button id="tr-intake-new" class="primary">Einnahme dokumentieren</button><button id="tr-intake-edit">Korrigieren</button><button id="tr-intake-history">Historie</button><button id="tr-intake-withdraw">Zurückziehen</button></div>
+          <div id="tr-intake-editor" hidden><div class="lab-fields"><label>Präparat<select id="tr-intake-product"></select></label><label>Planbezug (optional)<select id="tr-intake-plan"></select></label><label>Datum<input id="tr-intake-date" type="date"></label><label>Lokale Uhrzeit<input id="tr-intake-time" type="time"></label><label>UTC-Abweichung (Minuten)<input id="tr-intake-offset" type="number" min="-840" max="840" step="1"></label><label>Berichteter Zustand<select id="tr-intake-state"><option value="taken">Eingenommen</option><option value="skipped">Nicht eingenommen</option><option value="unknown">Unbekannt berichtet</option></select></label><label>Tatsächliche Menge (Tabletten auch als Bruch; leer = unbekannt)<input id="tr-amount" inputmode="decimal" maxlength="22"></label><label>Originaleinheit (nur mit Menge)<input id="tr-actual-unit" maxlength="80"></label></div><label>Notiz / Herkunft<textarea id="tr-intake-notes" maxlength="2000" rows="2"></textarea></label><label class="check"><input id="tr-intake-confirm" type="checkbox"> Bericht ausdrücklich geprüft</label><button id="tr-intake-save" class="primary">Einnahmebericht bestätigen</button></div>
+          <label class="check"><input id="tr-intake-withdraw-confirm" type="checkbox"> Rücknahme des gewählten Einnahmeeintrags ausdrücklich bestätigen (Historie bleibt)</label></article>
+          <article class="card"><h2>Tagesübersicht</h2><label>Kalendertag<input id="tr-day" type="date"></label><div id="tr-day-list" class="daily-history" aria-live="polite"></div></article>
+          <article class="card"><h2>Revisionshistorie</h2><div id="tr-history" class="daily-history" aria-live="polite"></div></article>
+        </div>
+      </section>
+      <section id="context" class="view" hidden>
+        <div class="heading"><h1>Kontext und Einflussfaktoren</h1><button data-help="context"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/></svg>Hilfe</button></div>
+        <div class="notice">Ausschließlich fiktive Testdaten. Dokumentation, keine Bewertung von Ursachen oder medizinischen Auswirkungen.</div>
+        <article class="card"><h2>Verschlüsselter Tresor</h2><label>Test-Passphrase<input id="cx-pass" type="password" autocomplete="off"></label><label class="check"><input id="cx-fiction" type="checkbox"> Ausschließlich fiktive Daten</label><button id="cx-unlock" class="primary">Öffnen</button><div id="cx-work" hidden><button id="cx-lock">Sperren</button><label>Fiktives Profil<select id="cx-profile"></select></label><button id="cx-profile-new">Testprofil anlegen</button></div><p id="cx-status" role="status" class="ui-feedback"></p></article>
+        <div id="cx-profile-work" hidden>
+          <article class="card"><h2>Kontexteinträge</h2><label>Eintrag wählen<select id="cx-events"></select></label><div class="actions"><button id="cx-new" class="primary">Neuer Eintrag</button><button id="cx-edit">Korrigieren</button><button id="cx-history-open">Historie</button></div><p id="cx-draft-state" role="status"></p><div class="actions"><button id="cx-draft-open">Entwurf öffnen</button><button id="cx-draft-save">Entwurf sichern</button><button id="cx-draft-discard">Entwurf verwerfen</button></div>
+          <div id="cx-editor" hidden><h3 id="cx-editor-title"></h3><div class="lab-fields">
+            <label>Kategorie<select id="cx-category"><option value="nutrition">Ernährung</option><option value="fluid">Flüssigkeit</option><option value="cycle">Zyklus</option><option value="sleep">Schlaf</option><option value="stress">Stress</option><option value="activity">Aktivität</option><option value="weight">Gewicht</option><option value="custom">Weitere Einflussfaktoren</option></select></label>
+            <label>Eigene Bezeichnung<input id="cx-label" list="cx-labels" maxlength="120"><datalist id="cx-labels"></datalist></label>
+            <label>Datumsgenauigkeit<select id="cx-precision"><option value="unknown">Unbekannt</option><option value="exact-day">Kalendertag</option><option value="exact-time">Zeitpunkt / Zeitraum mit UTC-Offset</option><option value="day-range">Datumsbereich (keine exakte Zuordnung)</option><option value="estimated-day">Geschätzter Tag</option></select></label>
+            <label>Von / Datum (ISO)<input id="cx-from" placeholder="JJJJ-MM-TT oder ISO-Zeit mit Offset"></label><label>Bis (optional, ISO)<input id="cx-to" placeholder="JJJJ-MM-TT oder ISO-Zeit mit Offset"></label>
+            <label>Angabensicherheit<select id="cx-certainty"><option value="reported">Berichtet</option><option value="estimated">Geschätzt</option><option value="unknown">Unbekannt</option></select></label>
+            <label>Wertart<select id="cx-kind"><option value="unknown">Nicht erhoben</option><option value="number">Zahl</option><option value="text">Text</option></select></label><label>Originalwert<input id="cx-value" maxlength="300"></label><label>Originaleinheit<input id="cx-unit" maxlength="200"></label><label>Methode / Messverfahren<input id="cx-method" maxlength="200"></label><label>Quelle / Herkunft<input id="cx-source" maxlength="200"></label></div>
+            <label>Notiz<textarea id="cx-note" rows="2" maxlength="1000"></textarea></label><label>Begründung bei Korrektur oder Konflikt<input id="cx-reason" maxlength="500"></label><label class="check"><input id="cx-separate" type="checkbox"> Abweichende Beobachtung bewusst getrennt erfassen (keine Zusammenführung)</label><p id="cx-preview" role="status"></p><label class="check"><input id="cx-confirm" type="checkbox"> Eingaben und Datenqualität ausdrücklich geprüft</label><button id="cx-save" class="primary">Kontext bestätigen</button></div>
+          <details><summary>Kontrollierte Rücknahme</summary><label>Begründung<input id="cx-withdraw-reason" maxlength="500"></label><label class="check"><input id="cx-withdraw-confirm" type="checkbox"> Gewählten Eintrag ausdrücklich zurückziehen</label><button id="cx-withdraw">Zurückziehen (Historie bleibt)</button></details></article>
+          <article class="card"><h2>Lokaler Kontextimport</h2><p>Versioniertes Turtlewatch-Kontextformat, maximal 25 Zeilen und 2 MiB. CSV/XLSX: genaue Feldnamen in Kopfzeile; JSON: format turtlewatch-context, schemaVersion 1, rows. Hilfe enthält die Feldliste. Keine Formelausführung.</p><label>Datei (CSV, JSON, XLSX)<input id="cx-file" type="file" accept=".csv,.json,.xlsx"></label><div class="lab-fields"><label>CSV-Trennzeichen<select id="cx-delimiter"><option value=";">Semikolon</option><option value=",">Komma</option><option value="&#9;">Tab</option></select></label><label>Exakter XLSX-Blattname<input id="cx-sheet" maxlength="200"></label></div><button id="cx-stage" class="primary">Original und Vorschau sichern</button><label>Gespeicherte Imports<select id="cx-batches"></select></label><p id="cx-import-state" role="status"></p><div id="cx-rows" class="daily-history"></div><label class="check"><input id="cx-import-confirm" type="checkbox"> Ausgewählte Zeilen und Originalwerte ausdrücklich geprüft (max. 15)</label><button id="cx-import-save" class="primary">Auswahl bestätigen</button></article>
+          <article class="card"><h2>Kalendertagesbezug</h2><label>Datum<input id="cx-day" type="date"></label><div id="cx-day-list" class="daily-history" aria-live="polite"></div></article>
+          <article class="card"><h2>Revisionshistorie</h2><div id="cx-history" class="daily-history" aria-live="polite"></div></article>
+        </div>
+      </section>
+      <section id="vault" class="view" hidden>
+        <div class="heading"><h1>Datentresor</h1><button data-help="vault"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/></svg>Hilfe</button></div>
+        <div class="notice">Testumgebung. Keine persönlichen Angaben eingeben.</div>
+        <article class="card" id="auth"><h2 id="auth-title">Tresor initialisieren</h2>
+          <form id="auth-form"><label for="passphrase">Test-Passphrase (mindestens 12 Zeichen)</label><input id="passphrase" type="password" minlength="12" required autocomplete="off"><button type="submit" class="primary" id="auth-button">Testtresor anlegen</button></form>
+        </article>
+        <article class="card" id="vault-open" hidden><h2>Synthetischer Funktionstest</h2><p>Ein neutraler Testdatensatz kann gespeichert und als neue Revision gelesen werden.</p><button class="primary" id="save-demo">Testdatensatz speichern</button><button id="read-demo">Datensatz lesen</button><p id="demo-result" class="ui-feedback" role="status"></p></article>
+        <p id="vault-message" class="ui-feedback" role="status" aria-live="polite"></p>
+      </section>
+      <section id="lab" class="view" hidden>
+        <div class="heading"><h1>Laborimport</h1><button data-help="lab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/></svg>Hilfe</button></div>
+        <div class="notice">Nur vollständig fiktive Befunde. Die Vorschau bleibt im Arbeitsspeicher; es erfolgt keine Speicherung von Laborwerten. Für verschlüsselte Erkennungsaufträge und bestätigte Übernahme: <a href="#structured-lab">Dateiimport öffnen</a>.</div>
+        <article class="card"><h2>Datei lokal erkennen</h2>
+          <label for="lab-file">PDF, Foto/Scan (PNG/JPEG) oder Excel (.xlsx), max. 15 MiB</label>
+          <input id="lab-file" type="file" accept=".pdf,.png,.jpg,.jpeg,.xlsx">
+          <label class="lab-check"><input id="lab-fiction" type="checkbox"> Ausschließlich fiktives Testdokument</label>
+          <label class="lab-check"><input id="lab-force-ocr" type="checkbox"> PDF bei Bedarf vollständig per OCR lesen</label>
+          <button type="button" class="primary" id="lab-start">Erkennung starten</button>
+          <button type="button" id="lab-cancel" disabled>Abbrechen</button><button type="button" id="lab-clear">Vorschau löschen</button>
+          <progress aria-label="Fortschritt der Laborerkennung" id="lab-progress" max="100" value="0"></progress><p id="lab-status" class="ui-feedback" role="status" aria-live="polite"></p>
+          <ul id="lab-warnings"></ul>
+        </article>
+        <div id="lab-results" class="lab-results"></div>
+        <details class="card"><summary>Erkannte Rohdaten / Text</summary><pre id="lab-raw"></pre></details>
+      </section>
+      <section id="structured-lab" class="view" hidden>
+        <div class="heading"><h1>Laborimport und Befunderkennung</h1><button data-help="structured-lab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/></svg>Hilfe</button></div>
+        <div class="notice">Ausschließlich erfundene Testdateien. CSV, JSON v1, XLSX, PDF und Foto/Scan; keine medizinische Auswertung. Original und Entwurf werden lokal verschlüsselt gespeichert.</div>
+        <article class="card"><label>Test-Passphrase<input type="password" id="si-pass" autocomplete="off"></label>
+          <label><input id="si-fiction" type="checkbox"> Ausschließlich fiktive Daten</label>
+          <button id="si-unlock">Öffnen / initialisieren</button><button id="si-lock">Sperren</button></article>
+        <p id="si-status" class="ui-feedback" role="status" aria-live="polite"></p>
+        <div id="si-work" hidden>
+          <article class="card"><label>Fiktives Profil<select id="si-profile"></select></label><button id="si-profile-new">Testprofil anlegen</button>
+            <label>Datei (max. 15 MiB, 50 Messkandidaten)<input id="si-file" type="file" accept=".csv,.json,.xlsx"></label>
+            <div class="lab-fields">
+              <label>CSV-Trennzeichen<select id="si-delimiter"><option value=";">Semikolon</option><option value=",">Komma</option><option value="&#9;">Tab</option></select></label>
+              <label>XLSX-Blatt (leer: alle)<input id="si-sheet" type="text" autocomplete="off"></label>
+              <label>Kopfzeile<input id="si-header" type="number" min="1" max="5000" value="1"></label>
+              <label>Erste Datenzeile<input id="si-start" type="number" min="1" max="5000" value="1"></label>
+              <label>Letzte Datenzeile<input id="si-end" type="number" min="1" max="5000" value="5000"></label>
+            </div><button id="si-stage" class="primary">Datei prüfen und Entwurf sichern</button>
+            <label>Gespeicherte Imports<select id="si-batches"></select></label><button id="si-load">Vorschau öffnen</button>
+          </article>
+          <article class="card"><h2>PDF, Foto und Scan – lokale Erkennung</h2>
+            <label>Originaldatei (PDF, PNG, JPEG, max. 15 MiB)<input id="si-scan-file" type="file" accept=".pdf,.png,.jpg,.jpeg"></label><button id="si-scan-upload">Original archivieren</button>
+            <label>Verschlüsseltes Original<select id="si-scan-doc"></select></label><button id="si-scan-start">Erkennungsauftrag anlegen / öffnen</button>
+            <label>Gespeicherte Erkennungsaufträge<select id="si-scan-jobs"></select></label><button id="si-scan-load">Auftrag wieder öffnen</button>
+            <div id="si-scan-controls" hidden>
+              <p id="si-scan-state" class="ui-feedback" role="status"></p><progress aria-label="Erkennungsfortschritt" id="si-scan-progress" max="100" value="0"></progress>
+              <div class="lab-fields">
+                <label>Seite<select id="si-scan-page"></select></label>
+                <label>Drehung der Arbeitskopie<select id="si-scan-rotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+                <label>Verfahren<select id="si-scan-mode"><option value="auto">Automatisch (PDF-Text / OCR)</option><option value="ocr">OCR erzwingen</option><option value="manual">Manueller Fallback</option></select></label>
+                <label>Zusätzliche manuelle Zeilen (0–10)<input id="si-scan-manual" type="number" min="0" max="10" value="1"></label>
+              </div>
+              <button id="si-scan-preview">Arbeitskopie anzeigen</button><div id="si-scan-image"></div>
+              <button id="si-scan-page-run">Gewählte Seite verarbeiten / erneut prüfen</button>
+              <button id="si-scan-run" class="primary">Offene Seiten verarbeiten / fortsetzen</button><button id="si-scan-pause" disabled>Pause / Abbruch der laufenden Seite</button>
+              <button id="si-scan-finalize">Gesicherte Seiten zur Importprüfung öffnen</button>
+              <div id="si-scan-checkpoints"></div>
+              <p>Nur vollständig gesicherte Seiten werden übernommen. Bei Abbruch bleibt die letzte gesicherte Seite erhalten. Fehlerhafte Seiten können erneut verarbeitet oder mit manuellen Zeilen zur Prüfung vorbereitet werden.</p>
+            </div>
+          </article>
+          <p id="si-summary"></p><div id="si-rows" class="lab-results"></div>
+          <article class="card"><button id="si-save">Entwurf jetzt sichern</button>
+            <label><input id="si-confirm" type="checkbox"> Ausgewählte Zeilen geprüft und ausdrücklich bestätigen (höchstens 15)</label>
+            <button id="si-commit" class="primary">Auswahl atomar übernehmen</button>
+            <p>Unbestätigte oder ausgeschlossene Zeilen bleiben als Entwurf erhalten. Neue Probe pro Zeile, sofern keine passende vorhandene Probe gewählt wurde. Identische Datei öffnet den früheren Import.</p>
+          </article>
+        </div>
+      </section>
+      <section id="manual-lab" class="view" hidden>
+        <div class="heading"><h1>Laborwerte</h1><button data-help="manual-lab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/></svg>Hilfe</button></div>
+        <div class="notice">Ausschließlich erfundene Testbefunde. Katalogzuordnungen sind technische Vorschläge, keine medizinisch validierten Regeln. Keine reale Auswertung.</div>
+        <article class="card"><h2>Verschlüsselter Repository-Tresor</h2>
+          <label for="ml-pass">Test-Passphrase</label><input id="ml-pass" type="password" autocomplete="off">
+          <button id="ml-unlock">Öffnen / initialisieren</button><button id="ml-lock">Sperren</button>
+          <label class="lab-check"><input id="ml-fiction" type="checkbox"> Ausschließlich fiktive Daten</label>
+        </article>
+        <div id="ml-work" hidden>
+          <article class="card"><h2>Profil und Entwurf</h2>
+            <label for="ml-profile">Fiktives Profil</label><select id="ml-profile"></select><button id="ml-profile-new">Fiktives Profil anlegen</button>
+            <label for="ml-drafts">Offene verschlüsselte Entwürfe</label><select id="ml-drafts"></select><button id="ml-load">Entwurf öffnen</button><button id="ml-new">Neuer Entwurf</button>
+          </article>
+          <article class="card"><h2>Parameterkatalog</h2><p id="ml-catalog-info"></p>
+            <details><summary>Lokale Parameterdefinition anlegen / bearbeiten</summary>
+            <label for="ml-custom-select">Definition</label><select id="ml-custom-select"></select>
+            <label for="ml-custom-name">Anzeigename</label><input id="ml-custom-name" maxlength="120">
+            <label for="ml-custom-alias">Aliasnamen (mit Semikolon getrennt)</label><input id="ml-custom-alias" maxlength="500">
+            <button id="ml-custom-save">Definition speichern</button></details>
+          </article>
+          <article class="card"><h2>Manueller Laborbefund</h2>
+            <div class="lab-fields ml-fields" id="ml-fields">
+              <label>Originalparameter<input id="ml-rawLabel" maxlength="120"></label>
+              <label>Parameterzuordnung<select id="ml-analyteId"></select></label>
+              <label class="lab-check"><input id="ml-parameterConfirmed" type="checkbox"> Zuordnung geprüft</label>
+              <label>Originalwert<input id="ml-rawValue" maxlength="500"></label>
+              <label>Wertart<select id="ml-valueMode"><option value="auto">Numerisch / automatisch</option><option value="qualitative">Qualitativer Originaltext</option><option value="missing">Fehlend</option><option value="unreadable">Unlesbar</option></select></label>
+              <label>Zahlformat<select id="ml-decimal"><option value="auto">Automatisch (mehrdeutig blockiert)</option><option value="comma">Komma als Dezimalzeichen</option><option value="dot">Punkt als Dezimalzeichen</option><option value="group-comma">Komma als Tausendertrennung</option><option value="group-dot">Punkt als Tausendertrennung</option></select></label>
+              <label>Originaleinheit<input id="ml-rawUnit" maxlength="80"></label>
+              <label class="lab-check"><input id="ml-unitConfirmed" type="checkbox"> Einheit am Befund geprüft (keine Konversion)</label>
+              <label>Entnahme (JJJJ-MM-TT, ggf. ISO-Zeit)<input id="ml-rawDate" maxlength="80"></label>
+              <label>Datumsgenauigkeit<select id="ml-datePrecision"><option value="exact-day">Tag genau</option><option value="exact-time">Zeit genau</option><option value="estimated">Geschätzt</option><option value="unknown">Unbekannt</option></select></label>
+              <label>Befunddatum (optional)<input id="ml-rawReportDate" maxlength="80"></label>
+              <label>Labor (fiktiv, optional)<input id="ml-labName" maxlength="120"></label>
+              <label>Probenkennung (optional)<input id="ml-sampleCode" maxlength="120"></label>
+              <label>Probenmaterial<input id="ml-sampleType" maxlength="120"></label>
+              <label>Methode<input id="ml-method" maxlength="120"></label>
+              <label>Entnahmezuordnung<select id="ml-sampleId"></select></label>
+              <label>Vorhandene Originalquelle<select id="ml-sourceDocumentId"></select></label>
+              <label>Originalreferenz (Text)<input id="ml-rawReference" maxlength="500"></label>
+              <label>Untere Grenze<input id="ml-lower" maxlength="80"></label>
+              <label>Obere Grenze<input id="ml-upper" maxlength="80"></label>
+              <label>Untergrenze<select id="ml-lowerInclusive"><option value="">Unbekannt</option><option value="true">Inklusive</option><option value="false">Exklusive</option></select></label>
+              <label>Obergrenze<select id="ml-upperInclusive"><option value="">Unbekannt</option><option value="true">Inklusive</option><option value="false">Exklusive</option></select></label>
+              <label>Referenz anwendbar?<select id="ml-referenceApplicable"><option value="">Unbekannt</option><option value="true">Ja, geprüft</option><option value="false">Nein</option></select></label>
+              <label>Original-Laborkennzeichnung<input id="ml-rawFlag" maxlength="80"></label>
+              <label>Bestätigtes Laborflag<select id="ml-labFlag"><option value="UNKNOWN">Unbekannt</option><option value="NONE">Keine Kennzeichnung</option><option value="LOW">LOW</option><option value="HIGH">HIGH</option></select></label>
+              <label>Korrektur einer bestätigten Messung<select id="ml-correctionId"></select></label>
+              <label>Korrekturgrund<input id="ml-correctionReason" maxlength="500"></label>
+            </div>
+            <p id="ml-alias"></p><button id="ml-save">Entwurf verschlüsselt speichern &amp; prüfen</button>
+            <p id="ml-draft-state" class="ui-feedback" role="status"></p><div id="ml-preview" hidden><h3>Prüfvorschau</h3><p id="ml-preview-value"></p><ul id="ml-issues"></ul>
+              <label class="lab-check"><input id="ml-separate" type="checkbox"> Gleichartige Messung stammt ausdrücklich aus separater neuer Probe</label>
+              <label class="lab-check"><input id="ml-confirm" type="checkbox"> Angaben und Quellen geprüft – in bestätigten Testbestand übernehmen</label>
+              <button id="ml-commit" class="primary">Bestätigt speichern</button>
+            </div>
+          </article>
+          <article class="card"><h2>Bestätigte synthetische Beobachtungen</h2><div id="ml-observations" class="lab-results"></div></article>
+        </div><p id="ml-status" class="ui-feedback" role="status" aria-live="polite"></p>
+      </section>
+      <section id="analysis" class="view" hidden>
+        <div class="heading"><h1>Laboranalyse</h1><button data-help="analysis">Hilfe</button></div>
+        <div class="notice">Synthetischer Testbetrieb · Technische Laboranalyse, keine Diagnose, Therapieempfehlung oder Prognose.</div>
+        <article class="card"><h2>Verschlüsselter Tresor</h2><label>Test-Passphrase<input id="an-pass" type="password" autocomplete="off"></label><label class="check"><input id="an-fiction" type="checkbox"> Ausschließlich fiktive Daten</label><button id="an-unlock" class="primary">Öffnen</button><p id="an-status" role="status" class="ui-feedback"></p>
+        <div id="an-work" hidden><button id="an-lock">Sperren</button><label>Fiktives Profil<select id="an-profile"></select></label><label>Entnahmestichtag<input id="an-date" type="date"></label><button id="an-run" class="primary">Analyse berechnen</button></div></article>
+        <div id="an-result" hidden>
+          <article class="card"><h2>Analyseübersicht</h2><p id="an-meta"></p><label>Parameter<select id="an-parameter"></select></label><div id="an-summary"></div></article>
+          <article class="card"><h2>Parameterverlauf</h2><p>Nur gesicherte numerische Messpunkte; Linien nur bei vom AnalysisCore bestätigter Vergleichbarkeit. Referenzen gelten ausschließlich für die jeweilige Messung.</p><div id="an-chart" class="analysis-charts"></div><div id="an-trends" class="daily-history"></div></article>
+          <article class="card"><h2>Messwerte und Originalangaben</h2><div id="an-facts" class="daily-history"></div></article>
+          <article class="card"><h2>Berechnete Werte</h2><div id="an-derived"></div></article>
+          <article class="card"><h2>Zeitbezug und Kontext</h2><div id="an-context" class="daily-history"></div><h3>Dokumentierte Einnahmepläne und Änderungen</h3><div id="an-plans" class="daily-history"></div></article>
+          <article class="card"><h2>Datenqualität und Ausschlussgründe</h2><div id="an-quality"></div></article>
+          <article class="card"><h2>Regelstatus und Berechnungsgrundlagen</h2><div id="an-rules"></div></article>
+        </div>
+        <dialog id="an-detail" aria-labelledby="an-detail-title"><h2 id="an-detail-title">Messwertdetails</h2><div id="an-detail-body"></div><button id="an-detail-close">Schließen</button></dialog>
+      </section>
+      <section id="backup" class="view" hidden>
+        <div class="heading"><h1>Sicherung &amp; Recovery</h1><button data-help="backup"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/></svg>Hilfe</button></div>
+        <div class="notice">Nur fiktive Testdaten. Die Sicherung betrifft den neuen Repository-Tresor; der ältere Testtresor muss separat migriert werden. Speichere Sicherungsdateien bewusst lokal, nicht in iCloud oder anderen Cloud-Ordnern. Externe Sicherungen bleiben bei Löschung erhalten.</div>
+        <article class="card"><h2>Repository-Tresor</h2>
+          <label for="backup-vault-pass">Tresor-Testpassphrase (mindestens 12 Zeichen)</label><input id="backup-vault-pass" type="password" autocomplete="off">
+          <button id="backup-unlock">Öffnen / initialisieren</button><button id="backup-lock">Sperren</button>
+          <p id="backup-summary"></p>
+          <div id="backup-actions" hidden>
+            <button id="backup-demo">Fiktives Testprofil anlegen</button>
+            <label for="backup-export-pass">Eigenständige Sicherungs-Passphrase</label><input id="backup-export-pass" type="password" autocomplete="off">
+            <label class="lab-check"><input id="backup-local" type="checkbox"> Ich wähle einen lokalen Speicherort</label>
+            <button id="backup-export" class="primary">Verschlüsselte Sicherung erstellen</button>
+            <button id="backup-schema">Schema-Migration prüfen und ausführen</button>
+          </div>
+        </article>
+        <article class="card"><h2>Wiederherstellung</h2>
+          <label for="backup-file">Lokale .turtlewatch-backup-Datei</label><input id="backup-file" type="file" accept=".turtlewatch-backup">
+          <label for="backup-import-pass">Sicherungs-Passphrase</label><input id="backup-import-pass" type="password" autocomplete="off">
+          <button id="backup-preview">Sicherung prüfen</button>
+          <div id="backup-restore-controls" hidden>
+            <p id="backup-preview-info"></p>
+            <label for="backup-current-pass">Aktuelle Tresor-Passphrase (bei vorhandenem Ziel)</label><input id="backup-current-pass" type="password" autocomplete="off">
+            <label for="backup-new-pass">Neue Tresor-Passphrase</label><input id="backup-new-pass" type="password" autocomplete="off">
+            <label for="backup-confirm">Bestätigung: WIEDERHERSTELLEN</label><input id="backup-confirm" autocomplete="off">
+            <button id="backup-restore" class="primary">Vollständig wiederherstellen</button><button id="backup-cancel">Abbrechen</button>
+          </div>
+        </article>
+        <article class="card"><h2>Legacy-Migration</h2><p>Nur in einen noch nicht initialisierten Repository-Tresor. Der alte Testtresor bleibt erhalten.</p>
+          <label for="backup-legacy-pass">Alte Testtresor-Passphrase</label><input id="backup-legacy-pass" type="password" autocomplete="off">
+          <button id="backup-legacy-preview">Legacy-Daten prüfen</button>
+          <div id="backup-legacy-controls" hidden><p id="backup-legacy-info"></p>
+            <label for="backup-legacy-new">Neue Repository-Passphrase</label><input id="backup-legacy-new" type="password" autocomplete="off">
+            <label for="backup-legacy-confirm">Bestätigung: MIGRIEREN</label><input id="backup-legacy-confirm" autocomplete="off">
+            <button id="backup-legacy-run">Migration ausführen</button><button id="backup-legacy-cancel">Abbrechen</button>
+          </div>
+        </article>
+        <article class="card"><h2>Legacy-Testtresor löschen</h2><p>Nur nach erfolgreicher Migration und Sicherung. Löscht ausschließlich den alten Testtresor und seine Revisionen.</p>
+          <label for="backup-legacy-reset-pass">Alte Testtresor-Passphrase</label><input id="backup-legacy-reset-pass" type="password" autocomplete="off">
+          <button id="backup-legacy-reset-preview">Legacy-Löschung prüfen</button>
+          <div id="backup-legacy-reset-controls" hidden><p id="backup-legacy-reset-info"></p><label for="backup-legacy-reset-confirm">Bestätigung: LEGACY LÖSCHEN</label><input id="backup-legacy-reset-confirm" autocomplete="off"><button class="danger" id="backup-legacy-reset-run">Legacy-Testtresor löschen</button><button id="backup-legacy-reset-cancel">Abbrechen</button></div>
+        </article>
+        <article class="card" id="backup-delete-section" hidden><h2>Kontrollierte Löschung</h2><p>Bei Quellenlöschung werden deklarierte abhängige Revisionen sowie betroffene technische Analyse-/Simulations-/Prognoseentitäten entfernt. Vorher Sicherung erstellen.</p>
+          <label for="backup-delete-target">Löschumfang</label><select id="backup-delete-target"></select><button id="backup-delete-preview">Auswirkungen prüfen</button>
+          <div id="backup-delete-controls" hidden><p id="backup-delete-info"></p><label for="backup-delete-confirm">Bestätigung: LÖSCHEN</label><input id="backup-delete-confirm" autocomplete="off"><button class="danger" id="backup-delete-run">Bestätigt löschen</button><button id="backup-delete-cancel">Abbrechen</button></div>
+        </article>
+        <p id="backup-status" class="ui-feedback" role="status" aria-live="polite"></p>
+      </section>
+      <section id="archive-lab" class="view" hidden>
+        <div class="heading"><h1>Befundarchiv</h1><button data-help="archive-lab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/></svg>Hilfe</button></div>
+        <div class="notice">Ausschließlich erfundene Testbefunde. Originale, Messwertdetails und Quellenprüfung bleiben lokal. Keine medizinische Auswertung.</div>
+        <article class="card"><label>Test-Passphrase<input type="password" id="ar-pass" autocomplete="off"></label>
+          <label class="lab-check"><input id="ar-fiction" type="checkbox"> Ausschließlich fiktive Daten</label>
+          <button id="ar-unlock">Öffnen / initialisieren</button><button id="ar-lock">Sperren</button></article>
+        <p id="ar-status" class="ui-feedback" role="status" aria-live="polite"></p>
+        <div id="ar-work" hidden>
+          <article class="card"><label>Fiktives Profil<select id="ar-profile"></select></label><button id="ar-profile-new">Testprofil anlegen</button></article>
+          <article class="card"><h2>Originalbefunde</h2>
+            <label>PDF, PNG, JPEG, CSV, JSON, XLSX (max. 15 MiB)<input id="ar-file" type="file" accept=".pdf,.png,.jpg,.jpeg,.csv,.json,.xlsx"></label><button id="ar-upload">Original archivieren</button>
+            <label>Original auswählen<select id="ar-docs"></select></label>
+            <label>PDF-Seite<input id="ar-page" type="number" min="1" max="1" value="1"></label><button id="ar-open">Original öffnen und Integrität prüfen</button>
+            <p id="ar-original-info"></p><div id="ar-original"></div>
+            <details><summary>Kontrollierte Quellenlöschung</summary><button id="ar-delete-preview">Löschfolgen prüfen</button><p id="ar-delete-info"></p><label class="lab-check"><input id="ar-delete-confirm" type="checkbox"> Löschfolgen geprüft und ausdrücklich bestätigen</label><button class="danger" id="ar-delete-execute" disabled>Quelle löschen</button></details>
+          </article>
+          <article class="card"><h2>Messwerttabelle</h2><div class="lab-fields">
+            <label>Parameter<select id="ar-parameter"></select></label><label>Suche<input id="ar-search" type="search"></label><label>Von<input id="ar-from" type="date"></label><label>Bis<input id="ar-to" type="date"></label></div><p id="ar-count"></p>
+            <div class="ar-table-scroll" role="region" aria-label="Messwerttabelle, horizontal scrollbar" tabindex="0"><table><thead><tr><th scope="col">Entnahme</th><th scope="col">Parameter</th><th scope="col">Wert / Einheit</th><th scope="col">Originalreferenz</th><th scope="col">Laborflag</th><th scope="col">Referenzstatus</th><th scope="col">Revision</th><th scope="col">Details</th></tr></thead><tbody id="ar-table"></tbody></table></div>
+          </article>
+          <article class="card" id="ar-detail" hidden><h2 id="ar-detail-title"></h2><div class="lab-fields" id="ar-details"></div>
+            <details><summary>Therapiekontext zur Entnahme (nur Dokumentation)</summary><div id="ar-treatment-context"></div></details><details id="ar-history-toggle" open><summary>Bearbeitungshistorie</summary><div id="ar-history"></div></details><details id="ar-sources-toggle" open><summary>Originalquellen und Rohzeilen</summary><div id="ar-sources"></div></details><details id="ar-evidence-toggle" open><summary>Zusätzliche geprüfte Quellen</summary><div id="ar-evidence-list"></div></details>
+            <details><summary>Weitere Quelle zur selben Messung prüfen</summary><p>Original oben öffnen. Angaben unabhängig vom bestehenden Wert aus dem Original übertragen. Nur gesichert gleiche Entnahme und kompatible Messwerte verknüpfen; keine automatische Zusammenführung.</p>
+              <div class="lab-fields" id="ar-evidence-fields">
+                <label>Originalparameter<input id="ar-rawLabel"></label><label>Katalogzuordnung<select id="ar-analyteId"></select></label><label>Originalwert<input id="ar-rawValue"></label><label>Wertart<select id="ar-valueMode"><option value="auto">Automatisch</option><option value="qualitative">Qualitativ</option></select></label>
+                <label>Zahlenformat<select id="ar-decimal"><option value="auto">Automatisch</option><option value="comma">Dezimalkomma</option><option value="dot">Dezimalpunkt</option><option value="group-comma">Tausenderkomma</option><option value="group-dot">Tausenderpunkt</option></select></label>
+                <label>Originaleinheit<input id="ar-rawUnit"></label><label>Entnahme<input id="ar-rawDate"></label><label>Genauigkeit<select id="ar-datePrecision"><option value="exact-day">Tag</option><option value="exact-time">Zeit</option></select></label><label>Befunddatum<input id="ar-rawReportDate"></label>
+                <label>Originalreferenz<input id="ar-rawReference"></label><label>Untergrenze<input id="ar-lower"></label><label>Obergrenze<input id="ar-upper"></label>
+                <label>Untergrenze inklusive<select id="ar-lowerInclusive"><option value="">Unbekannt</option><option value="true">Ja</option><option value="false">Nein</option></select></label>
+                <label>Obergrenze inklusive<select id="ar-upperInclusive"><option value="">Unbekannt</option><option value="true">Ja</option><option value="false">Nein</option></select></label>
+                <label>Referenz anwendbar<select id="ar-referenceApplicable"><option value="">Unbekannt</option><option value="true">Ja</option><option value="false">Nein</option></select></label>
+                <label>Originalflag<input id="ar-rawFlag"></label><label>Laborkennzeichnung<select id="ar-labFlag"><option value="UNKNOWN">Unbekannt</option><option value="LOW">Niedrig</option><option value="HIGH">Hoch</option><option value="NONE">Keine</option></select></label>
+                <label>Methode<input id="ar-method"></label><label>Material<input id="ar-sampleType"></label><label>Labor<input id="ar-labName"></label><label>Probenkennung<input id="ar-sampleCode"></label>
+                <label>Quellenposition (Seite/Zeile/Zelle)<input id="ar-location" maxlength="300"></label><label>Begründung identischer Probenidentität<input id="ar-reason" maxlength="500"></label>
+              </div><label class="lab-check"><input id="ar-verify" type="checkbox"> Original, Parameter, Einheit, Referenz und identische Probe ausdrücklich geprüft</label>
+              <button id="ar-attach">Zusätzliche Quelle bestätigen</button>
+            </details>
+          </article>
+        </div>
+      </section>
+      <section id="modules" class="view" hidden><div class="heading"><h1>Module</h1><button data-help="modules"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/></svg>Hilfe</button></div><div class="module-list" id="module-list"></div></section>
+      <section id="settings" class="view" hidden><div class="heading"><h1>Einstellungen</h1><button data-help="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/></svg>Hilfe</button></div><article class="card"><h2>Installation</h2><dl><dt>Version</dt><dd>0.1.0-dev.24</dd><dt>Umgebung</dt><dd>Synthetischer Test</dd><dt>Origin</dt><dd id="origin"></dd><dt>Persistenz</dt><dd id="persistent">Noch nicht angefragt</dd></dl><button id="request-persist">Lokalen Speicherschutz anfragen</button><button id="refresh-cache">Ressourcen erneut prüfen</button><p>Die Speicherzusage des Browsers ersetzt keine Datensicherung.</p></article>
+      <article class="card"><h2>Persönliche Ansichtseinstellungen</h2><p>Ausschließlich fiktive Profile. Einstellungen werden im Repository verschlüsselt gesichert und beim Öffnen der zugehörigen Laboransicht nach Profilwahl angewendet.</p>
+        <label for="pref-pass">Test-Passphrase des Repositorys</label><input id="pref-pass" type="password" autocomplete="off">
+        <label class="lab-check"><input id="pref-fiction" type="checkbox"> Ausschließlich fiktive Daten</label>
+        <button id="pref-unlock">Öffnen / initialisieren</button><button id="pref-lock">Sperren</button>
+        <p id="pref-status" class="ui-feedback" role="status" aria-live="polite"></p>
+        <div id="pref-work" hidden>
+          <label for="pref-profile">Fiktives Profil</label><select id="pref-profile"></select><button id="pref-profile-new">Fiktives Profil anlegen</button>
+          <div id="pref-fields" hidden>
+            <p id="pref-revision"></p>
+            <div class="lab-fields">
+              <label>Messwerttabelle<select id="pref-tableDensity"><option value="comfortable">Standard</option><option value="compact">Kompakt</option></select></label>
+              <label>Originalbefund-Prüflayout<select id="pref-reviewLayout"><option value="auto">Automatisch (Querformat nebeneinander)</option><option value="stacked">Immer untereinander</option></select></label>
+              <label class="lab-check"><input id="pref-archiveHistory" type="checkbox"> Bearbeitungshistorie beim Öffnen ausklappen</label>
+              <label class="lab-check"><input id="pref-archiveSources" type="checkbox"> Originalquellen beim Öffnen ausklappen</label>
+              <label class="lab-check"><input id="pref-archiveEvidence" type="checkbox"> Zusätzliche Quellen beim Öffnen ausklappen</label>
+            </div>
+            <button id="pref-save" class="primary">Einstellungen verschlüsselt speichern</button><button id="pref-defaults">Standardwerte laden</button>
+            <p>Standardwerte laden ändert zunächst nur das Formular. Die Speicherung wirkt erst nach ausdrücklicher Bestätigung. Messwerte und fachliche Berechnungen bleiben unverändert.</p>
+          </div>
+        </div>
+      </article></section>
+    </main>
+  </div>
+  <dialog id="help" aria-labelledby="help-title" aria-describedby="help-text"><div class="heading"><h2 id="help-title">Hilfe</h2><form method="dialog"><button aria-label="Schließen" title="Schließen">×</button></form></div><div id="help-text"></div></dialog>
+</body></html>

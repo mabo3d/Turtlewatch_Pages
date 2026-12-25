@@ -1,0 +1,10 @@
+import {validDay} from '../treatment/contracts.js';
+const views=['month','week','day'];
+export const LAYERS=Object.freeze(['actual','trend','forecast','deviation','uncertainty']);
+export const DEFAULT_LAYERS=Object.freeze({actual:true,trend:true,forecast:false,deviation:false,uncertainty:false});
+export function validateLayers(l){if(!l||Object.getPrototypeOf(l)!==Object.prototype||Object.keys(l).sort().join(',')!==[...LAYERS].sort().join(',')||LAYERS.some(k=>typeof l[k]!=='boolean'))throw Error('Ungültige Diagrammansicht');return {...l};}
+export function layersFor(record){return record?.payload.calendarSchema===2?validateLayers(record.payload.layers):{...DEFAULT_LAYERS};}
+function verify(p){if(!p||!validDay(p.date)||!views.includes(p.view))throw Error('Ungültige Kalenderansicht');const k=Object.keys(p).sort().join(',');if(p.calendarSchema===1&&k==='calendarSchema,date,view')return;if(p.calendarSchema===2&&k==='calendarSchema,date,layers,view'){validateLayers(p.layers);return;}throw Error('Ungültige Kalender-Einstellungsdaten');}
+export function validateCalendarSettings(r,prior){if(r.kind!=='CalendarViewSettings')return;verify(r.payload);if(r.dataClass!=='synthetic'||r.sourceRefs.length||prior.some(x=>x.kind===r.kind&&x.subjectId===r.subjectId&&x.id!==r.id)||r.payload.calendarSchema===1&&prior.some(x=>x.id===r.id&&x.payload.calendarSchema===2))throw Error('Ungültiger Kalender-Einstellungsbereich');}
+export async function getCalendarSettings(s,id){return (await s.entities(id,'synthetic','CalendarViewSettings'))[0]??null;}
+export async function saveCalendarSettings(s,id,date,view,layers){const rev=await s.revision(),old=await getCalendarSettings(s,id),payload={calendarSchema:2,date,view,layers:validateLayers(layers??layersFor(old))};verify(payload);if(old&&old.payload.calendarSchema===2&&old.payload.date===date&&old.payload.view===view&&LAYERS.every(k=>old.payload.layers[k]===payload.layers[k]))return old;return s.commit({type:old?'reviseEntity':'createEntity',kind:'CalendarViewSettings',subjectId:id,dataClass:'synthetic',payload,sourceRefs:[],...(old?{id:old.id,expectedEntityRevision:old.revision}:{})},rev);}
