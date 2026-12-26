@@ -15,7 +15,7 @@ import {initBackup} from './core/backup-ui.js';
 import {initLab} from './lab/ui.js';
 import {makeTestRecord} from './core/contracts.js';
 import {exists,initialize,unlock} from './core/vault.js';
-import {clearSharedRepository} from './core/repository.js';
+import {clearSharedRepository,sharedRepositoryAvailable} from './core/repository.js';
 const $=id=>document.getElementById(id);
 const modules=['Hauptdashboard','Tagesdokumentation','Befindenserfassung','Symptomverfolgung','Kalender','Dreimonatsverlauf','Medikamente','Supplementierung','Einflussfaktoren','Labor-Datenintegration','Befunderkennung','OCR/PDF','Parameterkatalog','Befundarchiv','Laboranalyse','Physiologische Simulation','Prognose','Prognosearchiv','Ist-Soll-Abweichung','Adaptives Lernen','Datenqualität','Wissensdatenbank','Modellversionierung','Import/Export','Backup/Restore','Einstellungen/Profile','Modulhilfe','PWA/Updates'];
 let session=null,hasVault=false,busy=false,epoch=0,lastActivity=Date.now(),failedAt=0;
@@ -40,6 +40,15 @@ initAnalysis();
 initSimulation();
 initOnboarding();
 initHelp();
+const autoUnlock={daily:['dy-unlock','dy-work'],calendar:['cal-unlock','cal-work'],treatment:['tr-unlock','tr-work'],context:['cx-unlock','cx-work'],'structured-lab':['si-unlock','si-work'],'manual-lab':['ml-unlock','ml-work'],'archive-lab':['ar-unlock','ar-work'],analysis:['an-unlock','an-work'],simulation:['sim-unlock','sim-work'],settings:['pref-unlock','pref-work']};
+window.addEventListener('hashchange',()=>{
+  const entry=autoUnlock[location.hash.slice(1)];
+  if(!entry||!sharedRepositoryAvailable())return;
+  queueMicrotask(()=>{
+    const button=$(entry[0]),work=$(entry[1]);
+    if(button&&work?.hidden&&!button.disabled)button.click();
+  });
+});
 for(const name of modules){const el=document.createElement('article'),title=document.createElement('h2'),state=document.createElement('span');title.textContent=name;state.textContent=name==='Physiologische Simulation'?'SARAH · synthetischer Forschungsbetrieb':name==='Laboranalyse'?'Technischer Testbetrieb · Fachprüfung offen':['Hauptdashboard','Tagesdokumentation','Befindenserfassung','Symptomverfolgung','Medikamente','Supplementierung','Einflussfaktoren','Einstellungen/Profile','Modulhilfe','PWA/Updates','Labor-Datenintegration','Befunderkennung','OCR/PDF','Parameterkatalog','Backup/Restore','Import/Export','Laboranalyse'].includes(name)?'Grundgerüst · nicht abgenommen':'Geplant';el.append(title,state);$('module-list').append(el);}
 function renderAuth(){
   $('auth').hidden=!!session;$('vault-open').hidden=!session;$('lock').hidden=!session;$('vault-status').textContent=session?'Testtresor geöffnet':'Gesperrt';
