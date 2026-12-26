@@ -19,11 +19,36 @@
   <header class="topbar"><a class="brand" href="#dashboard"><img src="./assets/icon-192.png" alt="" width="42" height="42"><span>Turtlewatch<small>HASHIMOTO</small></span></a><div class="status"><span id="offline" role="status">Offline-Ressourcen werden geprüft</span><button id="lock" hidden>Sperren</button></div></header>
   <div class="layout">
     <nav id="nav" aria-label="Hauptnavigation">
-      <a href="#simulation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4 13l4-7 7 11 5-9"/></svg><span>SARAH Simulation</span></a>
+      <a href="#onboarding" class="onboarding-nav"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg><span>Erststart</span></a><a href="#simulation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4 13l4-7 7 11 5-9"/></svg><span>SARAH Simulation</span></a>
       <a href="#dashboard"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Übersicht</span></a><a href="#daily"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 15h8"/></svg><span>Tagesdoku</span></a><a href="#calendar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 4h2"/></svg><span>Kalender</span></a><a href="#treatment"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="8" rx="4"/><path d="M12 8v8"/></svg><span>Therapie</span></a><a href="#context"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/></svg><span>Kontext</span></a><a href="#vault"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Datentresor</span></a><a href="#lab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v7L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10"/></svg><span>Laborimport</span></a><a href="#structured-lab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3h10l5 5v13H4zM14 3v6h5M8 13h7M8 17h7"/></svg><span>Dateiimport</span></a><a href="#manual-lab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19h18M5 16v-5M10 16V4M15 16V8M20 16v-3"/></svg><span>Laborwerte</span></a><a href="#archive-lab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v12h14V9M10 13h4"/></svg><span>Befundarchiv</span></a><a href="#analysis"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4 16l5-6 5 3 6-9"/></svg><span>Laboranalyse</span></a><a href="#backup"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 13v7h14v-7M12 3v13M7 11l5 5 5-5"/></svg><span>Sicherung</span></a><a href="#modules"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/></svg><span>Module</span></a><a href="#settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--surface)"/><circle cx="15" cy="12" r="2" fill="var(--surface)"/><circle cx="10" cy="18" r="2" fill="var(--surface)"/></svg><span>Einstellungen</span></a>
     </nav>
     <main id="main" tabindex="-1">
       <noscript>Für die lokale Anwendung muss JavaScript aktiviert sein.</noscript>
+      <section id="onboarding" class="view" hidden>
+        <div class="onboarding-shell">
+          <div class="heading"><div><p class="eyebrow">Einrichtung in wenigen Schritten</p><h1>Turtlewatch einrichten</h1></div><button data-help="onboarding">Hilfe</button></div>
+          <p class="notice">Beim ersten Start werden nur die Angaben abgefragt, die für die Grundrechnung benötigt werden. Die Daten bleiben lokal verschlüsselt. Es gibt keine automatische Therapieentscheidung.</p>
+          <form id="onboarding-form" class="onboarding-form">
+            <article class="card onboarding-card">
+              <p class="step">1 von 2 · Lokaler Schutz</p><h2>Passwort festlegen</h2>
+              <label for="ob-pass">Lokales Passwort (mindestens 12 Zeichen)</label><input id="ob-pass" type="password" minlength="12" autocomplete="new-password" required>
+              <label for="ob-pass2">Passwort wiederholen</label><input id="ob-pass2" type="password" minlength="12" autocomplete="new-password" required>
+            </article>
+            <article class="card onboarding-card">
+              <p class="step">2 von 2 · Standardangaben</p><h2>Deine aktuelle Einnahme</h2>
+              <label for="ob-name">Präparat</label><input id="ob-name" value="L-Thyroxin" maxlength="120" required>
+              <label for="ob-substance">Wirkstoff</label><input id="ob-substance" value="Levothyroxin" maxlength="200" required>
+              <div class="lab-fields"><label>Wirkstärke je Tablette<input id="ob-strength" inputmode="decimal" value="88" required></label><label>Einheit<select id="ob-unit"><option value="µg">µg</option><option value="mg">mg</option></select></label></div>
+              <div class="lab-fields"><label>Tabletten pro Woche<input id="ob-count" inputmode="decimal" value="7" required></label><label>Teilung belegter Nenner<input id="ob-divisor" inputmode="numeric" value="1" required></label></div>
+              <label for="ob-start">Gültig ab</label><input id="ob-start" type="date" required>
+              <p class="muted">Die App übernimmt keine medizinische Empfehlung. Sie rechnet nur mit deinen bestätigten Eingaben.</p>
+            </article>
+            <div class="onboarding-actions"><button class="primary" type="submit" id="ob-save">Einrichtung speichern und starten</button><button type="button" id="ob-preview">Berechnung anzeigen</button></div>
+          </form>
+          <p id="ob-status" class="ui-feedback" role="status" aria-live="polite"></p>
+          <article id="ob-result" class="card onboarding-result" hidden><h2>Rechnerische Übersicht</h2><div id="ob-result-body"></div><p class="muted">Das ist eine Rechenübersicht, keine Dosisempfehlung.</p></article>
+        </div>
+      </section>
       <section id="simulation" class="view" hidden>
         <div class="heading"><h1>SARAH Simulation</h1><button data-help="simulation">Hilfe</button></div>
         <p class="notice">Synthetischer Forschungsbetrieb. Parameter sind explizite Szenarioannahmen. Keine validierte individuelle Prognose oder Therapieentscheidung.</p>
