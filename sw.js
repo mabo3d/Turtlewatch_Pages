@@ -5,8 +5,9 @@ const URLS = [...ASSETS,...self.TW_VENDOR_ASSETS].map(x=>new URL(x,self.registra
 self.addEventListener('install', event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
   await cache.addAll(URLS.map(url=>new Request(url,{cache:'reload'})));
+  await self.skipWaiting();
 })()));
-// Activation waits by default until old clients close; no forced update during editing.
+// Activate the verified app shell immediately so clients do not retain an old module build.
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
   for(const name of await caches.keys()) if(name.startsWith('turtlewatch-shell-') && name!==CACHE) await caches.delete(name);
   await self.clients.claim();
