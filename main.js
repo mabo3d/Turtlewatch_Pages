@@ -57,7 +57,11 @@ function renderAuth(){
 function lock(){epoch++;session?.lock();session=null;$('passphrase').value='';$('demo-result').textContent='';setStatus($('vault-message'),'');renderAuth();}
 $('lock').onclick=lock;
 window.addEventListener('hashchange',async()=>{if(location.hash!=='#vault'){if(session)lock();return;}if(!session){try{hasVault=await exists();renderAuth();}catch{}}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){lock();clearSharedRepository();}});
+// iPad/WebViews may emit visibilitychange during an in-app hash/module switch.
+// Keep the shared repository session for that case; clear it only on a real
+// page lifecycle exit so a module switch never asks for the passphrase again.
+document.addEventListener('visibilitychange',()=>{if(document.hidden)lock();});
+window.addEventListener('pagehide',clearSharedRepository);
 const repositoryViews=['daily','calendar','treatment','context','structured-lab','manual-lab','archive-lab','analysis','simulation','settings'];
 window.addEventListener('turtlewatch-repository-unlocked',()=>{
   document.body.classList.add('shared-repository-active');
