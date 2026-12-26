@@ -49,6 +49,17 @@ $('lock').onclick=lock;
 window.addEventListener('hashchange',async()=>{if(location.hash!=='#vault'){if(session)lock();return;}if(!session){try{hasVault=await exists();renderAuth();}catch{}}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lock();});
 for(const event of ['pointerdown','keydown','input'])document.addEventListener(event,()=>lastActivity=Date.now(),{passive:true});
+// Keep iPad/Safari form focus when a synchronous status or draft update runs.
+// Some embedded WebViews dismiss the keyboard if the active control briefly loses focus.
+document.addEventListener('input',event=>{
+  const field=event.target;
+  if(!(field instanceof HTMLInputElement||field instanceof HTMLTextAreaElement))return;
+  requestAnimationFrame(()=>{
+    if(!document.hidden&&field.isConnected&&!field.disabled&&document.activeElement!==field){
+      try{field.focus({preventScroll:true});}catch{field.focus();}
+    }
+  });
+},true);
 setInterval(()=>{if(session&&Date.now()-lastActivity>300000)lock();},1000);
 $('auth-form').onsubmit=async e=>{
   e.preventDefault();if(busy)return;if(Date.now()-failedAt<1500){setStatus($('vault-message'),'Bitte kurz warten.','warning');return;}
