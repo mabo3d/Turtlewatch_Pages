@@ -14,8 +14,12 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
   const req=event.request;
   // A fragment selects an in-app route; it is not part of a static resource.
-  // Never strip queries or relax the same-origin asset allowlist.
+  // Only the explicit shell cache-buster is normalized; other queries remain blocked.
   const resource=new URL(req.url);resource.hash='';
+  const shellPath=new URL('./',self.registration.scope).pathname;
+  const indexPath=new URL('./index.html',self.registration.scope).pathname;
+  const cacheBustShell=(resource.pathname===shellPath||resource.pathname===indexPath)&&resource.searchParams.has('v');
+  if(cacheBustShell)resource.search='';
   if(req.method!=='GET'||!URLS.includes(resource.href)){event.respondWith(Response.error());return;}
   event.respondWith((async()=>{const cache=await caches.open(CACHE);return await cache.match(resource.href)||Response.error();})());
 });
