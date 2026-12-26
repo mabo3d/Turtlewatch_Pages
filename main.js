@@ -19,7 +19,7 @@ import {clearSharedRepository,repositoryExists,createRepository,openRepository} 
 const $=id=>document.getElementById(id);
 const modules=['Hauptdashboard','Tagesdokumentation','Befindenserfassung','Symptomverfolgung','Kalender','Dreimonatsverlauf','Medikamente','Supplementierung','Einflussfaktoren','Labor-Datenintegration','Befunderkennung','OCR/PDF','Parameterkatalog','Befundarchiv','Laboranalyse','Physiologische Simulation','Prognose','Prognosearchiv','Ist-Soll-Abweichung','Adaptives Lernen','Datenqualität','Wissensdatenbank','Modellversionierung','Import/Export','Backup/Restore','Einstellungen/Profile','Modulhilfe','PWA/Updates'];
 let session=null,hasVault=false,busy=false,epoch=0,lastActivity=Date.now(),failedAt=0;
-let selectedProfileId=null;
+let selectedProfileId=null,centralRepository=null;
 function route(){
   const target=location.hash.slice(1)||'dashboard';const valid=['onboarding','dashboard','daily','calendar','treatment','context','vault','lab','structured-lab','manual-lab','archive-lab','analysis','simulation','backup','modules','settings'].includes(target)?target:'dashboard';
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==valid);
@@ -64,15 +64,16 @@ async function loadCentralProfile(repo){
   select.replaceChildren(new Option('Profil wählen',''),...profiles.map(p=>new Option(p.payload.label+' · '+p.id.slice(0,8),p.id)));
   selectedProfileId=selectedProfileId&&profiles.some(p=>p.id===selectedProfileId)?selectedProfileId:(profiles[0]?.id??null);
   if(selectedProfileId){select.value=selectedProfileId;document.body.classList.add('profile-selected');window.dispatchEvent(new Event('turtlewatch-profile-selected'));}
-  $('vault-profile-status').textContent=profiles.length?'Aktives Profil für alle Module ausgewählt.':'Noch kein Profil vorhanden.';
+  $('vault-profile-status').textContent=profiles.length?'Aktives Profil für alle Module ausgewählt.':'Noch kein Profil vorhanden. Bitte ein Profil anlegen.';
 }
 $('vault-profile').onchange=()=>{selectedProfileId=$('vault-profile').value||null;if(selectedProfileId){document.body.classList.add('profile-selected');window.dispatchEvent(new Event('turtlewatch-profile-selected'));}else document.body.classList.remove('profile-selected');};
+$('vault-profile-new').onclick=async()=>{if(!centralRepository)return;try{const label=$('vault-profile-label').value.trim()||'Mein Profil';const profile=await centralRepository.commit({type:'createProfile',label},await centralRepository.revision());$('vault-profile-label').value='';await loadCentralProfile(centralRepository);selectedProfileId=profile.id;$('vault-profile').value=profile.id;document.body.classList.add('profile-selected');window.dispatchEvent(new Event('turtlewatch-profile-selected'));}catch(error){$('vault-profile-status').textContent=error?.message||'Profil konnte nicht angelegt werden.';}};
 window.addEventListener('hashchange',async()=>{if(location.hash!=='#vault'){if(session)lock();return;}if(!session){try{hasVault=await exists();renderAuth();}catch{}}});
 // iPad/WebViews may emit visibilitychange during an in-app hash/module switch.
 // Keep the shared repository session for that case; clear it only on a real
 // page lifecycle exit so a module switch never asks for the passphrase again.
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lock();});
-window.addEventListener('pagehide',()=>{clearSharedRepository();selectedProfileId=null;});
+window.addEventListener('pagehide',()=>{clearSharedRepository();centralRepository=null;selectedProfileId=null;});
 const repositoryViews=['daily','calendar','treatment','context','structured-lab','manual-lab','archive-lab','analysis','simulation','settings'];
 const profileSelectIds=['dy-profile','cal-profile','tr-profile','cx-profile','si-profile','ml-profile','ar-profile','an-profile','sim-profiles','pref-profile'];
 function applySelectedProfile(){
@@ -123,6 +124,7 @@ $('auth-form').onsubmit=async e=>{
   const pass=$('passphrase').value;$('passphrase').value='';busy=true;$('auth-button').disabled=true;const generation=epoch;
   try{const next=hasVault?await unlock(pass):await initialize(pass);hasVault=true;
     const repo=await (await repositoryExists()?openRepository(pass):createRepository(pass));
+    centralRepository=repo;
     await loadCentralProfile(repo);
     if(epoch!==generation||document.hidden){next.lock();return;}session=next;lastActivity=Date.now();setStatus($('vault-message'),'');renderAuth();
   }catch(e){failedAt=Date.now();setStatus($('vault-message'),e.message,'error');try{hasVault=await exists();}catch{}renderAuth();}
