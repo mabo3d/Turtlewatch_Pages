@@ -3,6 +3,12 @@ import {makeRoot,openRoot,sealSnapshot,openSnapshot,sealChunk,openChunk,digestHe
 import {sealBackup,openBackup,backupSummary,toBase64,fromBase64,MAX_DOCUMENT_TOTAL} from './backup.js';
 import {readLegacyRecords} from './vault.js';
 const NAME='turtlewatch-synthetic-v2';
+// The unlocked key is kept only in memory for the current app session.
+// Module changes reuse it; hiding/closing the app clears it in main.js.
+let sharedSession=null;
+function notifySharedSession(state){
+  if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent(state?'turtlewatch-repository-unlocked':'turtlewatch-repository-locked'));
+}
 function openDb(){
   if(!globalThis.isSecureContext||!globalThis.crypto?.subtle||!globalThis.indexedDB)throw Error('Sicherer Kontext / lokaler Speicher nicht verfügbar');
   return new Promise((ok,fail)=>{
@@ -33,13 +39,20 @@ export async function createRepository(pass){
   const id=crypto.randomUUID(),{root,header}=await makeRoot(pass,id);
   const snapshot=await sealSnapshot(root,id,emptyState());
   await tx('readwrite',(s,done,reject)=>{const r=s.get('state');r.onsuccess=()=>{if(r.result){reject(Error('Repository existiert bereits'));return;}s.add({header,snapshot},'state');done(true);};});
+  sharedSession={header,root,snapshot};notifySharedSession(true);
   return new Repository(header,root,snapshot);
 }
 export async function openRepository(pass){
+  // Once the app has unlocked the repository, module switches reuse the
+  // in-memory key. No module needs to ask for the passphrase again.
+  if(sharedSession)return new Repository(sharedSession.header,sharedSession.root,sharedSession.snapshot);
   const state=await get();if(!state)throw Error('Repository fehlt');
   const root=await openRoot(pass,state.header);validateState(await openSnapshot(root,state.header.id,state.snapshot));
+  sharedSession={header:state.header,root,snapshot:state.snapshot};notifySharedSession(true);
   return new Repository(state.header,root,state.snapshot);
 }
+export const sharedRepositoryAvailable=()=>Boolean(sharedSession);
+export const clearSharedRepository=()=>{sharedSession=null;notifySharedSession(false);};
 // Build a replacement entirely before the single atomic activation transaction.
 async function stageReplacement(state,documents,pass){
   validateState(state);const vaultId=crypto.randomUUID(),{root,header}=await makeRoot(pass,vaultId),chunks=[];
@@ -117,7 +130,9 @@ class Repository{
     if(!sameHeader(current?.header,this.#header))throw Error('Repository-Header geändert');
     const state=validateState(await openSnapshot(root,this.#id,current.snapshot));this.#key();
     if(state.revision<this.#seen.revision||(state.revision===this.#seen.revision&&!sameSnapshot(current.snapshot,this.#seen)))throw Error('Repository-Rollback oder Austausch erkannt');
-    this.#seen=current.snapshot;return {current,state};
+    this.#seen=current.snapshot;
+    if(sharedSession?.root===this.#root)sharedSession.snapshot=current.snapshot;
+    return {current,state};
   }
   async deletionTargets(){
     const {state}=await this.#read(),latest=new Map();
@@ -236,5 +251,6 @@ class Repository{
       }catch(e){reject(e);}
     };},true);
     if(this.#root&&(!this.#seen||snapshot.revision>this.#seen.revision))this.#seen=snapshot;
+    if(sharedSession?.root===this.#root)sharedSession.snapshot=snapshot;
   }
 }
