@@ -15,7 +15,7 @@ export const HELP_DEFINITIONS=Object.freeze({
  ]),
  dashboard:view('dashboard','Übersicht',[
   group('Zweck und Status','Die Übersicht zeigt den Entwicklungsstand. Laborwerte und Befundarchiv sind mit fiktiven Testdaten nutzbar; Tagesdokumentation und separates bestätigtes Tagesbefinden sind im Testbetrieb; Dreimonatsverlauf ist im Kalender verfügbar. Der unabhängige technische Laboranalyse-Kern ist im synthetischen Testbetrieb integriert; die Laboranalyse-Ansicht ist im synthetischen Testbetrieb erreichbar; fachliche Regelprüfung bleibt offen. SARAH ist als synthetische Forschungssimulation erreichbar; die klinische Modellvalidierung bleibt offen. Die Anzeige des gesperrten Tresors ist kein Nachweis fehlender Messungen.'),
-  group('Bedienung','Öffne den Datentresor für den neutralen Testwert oder das Befundarchiv für bestätigte synthetische Messungen. Unter Tagesdokumentation Einzelbewertungen und Tageswerte erfassen.','','','#vault #daily #archive-lab'),
+  group('Bedienung','Die sechs Hauptbereiche führen durch das Programm: Dokumentation, Therapie, Labor, Auswertung und Einstellungen. Detailfunktionen wie Kalender, SARAH, Sicherung und Import werden aus den jeweiligen Bereichen geöffnet.','','','#vault #daily #archive-lab #calendar #treatment #analysis #simulation #backup'),
   group('Grenzen','Es werden keine medizinischen Kennzahlen geschätzt oder berechnet. Die Hilfen und App-Dateien sind offline verfügbar.')
  ]),
  daily:view('daily','Tagesdokumentation',[
