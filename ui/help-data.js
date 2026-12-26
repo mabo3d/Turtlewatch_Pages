@@ -3,6 +3,11 @@ export const HELP_RELEASE='0.1.0-dev.24';
 const group=(title,text,controls='',dynamic='',links='')=>({title,text,controls:controls.split(' ').filter(Boolean),dynamic:dynamic.split(' ').filter(Boolean),links:links.split(' ').filter(Boolean)});
 const view=(id,title,sections)=>({id,title,functionVersion:HELP_RELEASE,helpVersion:HELP_RELEASE,sections});
 export const HELP_DEFINITIONS=Object.freeze({
+ onboarding:view('onboarding','Erststart',[
+  group('Zweck','Der Erststart erfasst nur die Standardangaben, die für eine rechnerische Grundübersicht benötigt werden. Alle Angaben bleiben lokal im verschlüsselten Repository.','ob-pass ob-pass2 ob-name ob-substance ob-strength ob-unit ob-count ob-divisor ob-start'),
+  group('Berechnung','Die Übersicht zeigt die eingegebene Wirkstärke multipliziert mit den Tabletten pro Woche, den rechnerischen Tagesdurchschnitt, die Kalendermonatssumme und den eingegebenen Teilungsanteil. Die Werte sind keine Dosisempfehlung.','ob-save ob-preview'),
+  group('Grenzen','Es werden keine medizinischen Entscheidungen, Diagnosen oder Änderungen der Medikation abgeleitet. Spätere Änderungen werden in der Therapieansicht mit Quellen- und Revisionshistorie dokumentiert.')
+ ]),
  simulation:view('simulation','SARAH Simulation',[
   group('Tresor und Szenarien','Ausschließlich erfundene Daten bestätigen. Gemeinsamen lokalen Tresor öffnen; Profil wählen. Eingaben sind Szenarioannahmen ohne medizinische Defaults. Berechnung läuft lokal. Bei Verlassen oder Hintergrund wird die Sitzung gesperrt.','sim-pass sim-fiction sim-unlock sim-lock sim-profiles sim-profile-new sim-label sim-input'),
   group('Berechnung und Speicherung','Eingabeformat aufklappen, JSON prüfen und berechnen. Ergebnisse besitzen eigene Achsen je Analyt, Wertetabelle und Eingabe-Fingerabdruck. Nur ausdrückliche Bestätigung speichert einen unveränderlichen Lauf verschlüsselt. Änderung der Eingaben verwirft die ungespeicherte Berechnung. Historische Ergebnisse werden geladen, nicht still neu berechnet. Neue Berechnungen erzeugen neue Läufe.','sim-calculate sim-confirm sim-save sim-history sim-load'),
