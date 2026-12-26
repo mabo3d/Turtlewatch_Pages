@@ -15,6 +15,7 @@ import {initBackup} from './core/backup-ui.js';
 import {initLab} from './lab/ui.js';
 import {makeTestRecord} from './core/contracts.js';
 import {exists,initialize,unlock} from './core/vault.js';
+import {clearSharedRepository} from './core/repository.js';
 const $=id=>document.getElementById(id);
 const modules=['Hauptdashboard','Tagesdokumentation','Befindenserfassung','Symptomverfolgung','Kalender','Dreimonatsverlauf','Medikamente','Supplementierung','Einflussfaktoren','Labor-Datenintegration','Befunderkennung','OCR/PDF','Parameterkatalog','Befundarchiv','Laboranalyse','Physiologische Simulation','Prognose','Prognosearchiv','Ist-Soll-Abweichung','Adaptives Lernen','Datenqualität','Wissensdatenbank','Modellversionierung','Import/Export','Backup/Restore','Einstellungen/Profile','Modulhilfe','PWA/Updates'];
 let session=null,hasVault=false,busy=false,epoch=0,lastActivity=Date.now(),failedAt=0;
@@ -47,7 +48,19 @@ function renderAuth(){
 function lock(){epoch++;session?.lock();session=null;$('passphrase').value='';$('demo-result').textContent='';setStatus($('vault-message'),'');renderAuth();}
 $('lock').onclick=lock;
 window.addEventListener('hashchange',async()=>{if(location.hash!=='#vault'){if(session)lock();return;}if(!session){try{hasVault=await exists();renderAuth();}catch{}}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)lock();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){lock();clearSharedRepository();}});
+const repositoryViews=['daily','calendar','treatment','context','structured-lab','manual-lab','archive-lab','analysis','simulation','settings'];
+window.addEventListener('turtlewatch-repository-unlocked',()=>{
+  document.body.classList.add('shared-repository-active');
+  for(const viewId of repositoryViews){
+    const view=$(viewId);if(!view)continue;
+    view.querySelectorAll('input[type="password"]').forEach(input=>{
+      input.value='';input.placeholder='Nur beim ersten Öffnen erforderlich';input.setAttribute('aria-label','Passphrase nur beim ersten Öffnen erforderlich');
+    });
+    view.querySelectorAll('input[id$="-fiction"]').forEach(input=>{input.checked=true;});
+  }
+});
+window.addEventListener('turtlewatch-repository-locked',()=>document.body.classList.remove('shared-repository-active'));
 for(const event of ['pointerdown','keydown','input'])document.addEventListener(event,()=>lastActivity=Date.now(),{passive:true});
 // Keep iPad/Safari form focus when a synchronous status or draft update runs.
 // Some embedded WebViews dismiss the keyboard if the active control briefly loses focus.
