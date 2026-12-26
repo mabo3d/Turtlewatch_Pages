@@ -54,7 +54,7 @@ export const HELP_DEFINITIONS=Object.freeze({
   group('Tagesbezug und Grenzen','Datum wählen. Bei unsicherem Bereich nur möglicher Bezug; unbekanntes Datum nicht dem Tag zuordnen. Originalwerte, keine Einheitenkonversion, Aggregation oder klinische Eignung. Last vor Autosicherung kann verloren gehen.','cx-day')
  ]),
  vault:view('vault','Datentresor',[
-  group('Zweck und Bedienung','Die zentrale Tresorseite öffnet den gemeinsamen lokalen Tresor mit einer Test-Passphrase und legt das aktive Profil für alle Module fest. Änderungen werden immer im ausgewählten Profil gespeichert.','passphrase auth-button vault-profile'),
+  group('Zweck und Bedienung','Die zentrale Tresorseite öffnet den gemeinsamen lokalen Tresor mit einer Test-Passphrase und legt das aktive Profil für alle Module fest. Falls noch kein Profil vorhanden ist, wird es hier angelegt. Änderungen werden immer im ausgewählten Profil gespeichert.','passphrase auth-button vault-profile vault-profile-label vault-profile-new'),
   group('Test und Revision','Testdatensatz speichern erzeugt eine Revision. Lesen zeigt den zuletzt gespeicherten neutralen Testwert. Die Schaltfläche Sperren im Kopfbereich, Verlassen der Ansicht, Hintergrund und Inaktivität sperren den Tresor.','save-demo read-demo'),
   group('Datenfluss und Grenzen','Der separate Repository-Tresor unter Sicherung unterstützt Test-Backups und Migration. Keine echte Datennutzung, kein unabhängiger Sicherheitsreview.')
  ]),
