@@ -44,10 +44,10 @@ const autoUnlock={daily:['dy-unlock','dy-work'],calendar:['cal-unlock','cal-work
 window.addEventListener('hashchange',()=>{
   const entry=autoUnlock[location.hash.slice(1)];
   if(!entry||!sharedRepositoryAvailable())return;
-  queueMicrotask(()=>{
+  setTimeout(()=>{
     const button=$(entry[0]),work=$(entry[1]);
     if(button&&work?.hidden&&!button.disabled)button.click();
-  });
+  },50);
 });
 for(const name of modules){const el=document.createElement('article'),title=document.createElement('h2'),state=document.createElement('span');title.textContent=name;state.textContent=name==='Physiologische Simulation'?'SARAH · synthetischer Forschungsbetrieb':name==='Laboranalyse'?'Technischer Testbetrieb · Fachprüfung offen':['Hauptdashboard','Tagesdokumentation','Befindenserfassung','Symptomverfolgung','Medikamente','Supplementierung','Einflussfaktoren','Einstellungen/Profile','Modulhilfe','PWA/Updates','Labor-Datenintegration','Befunderkennung','OCR/PDF','Parameterkatalog','Backup/Restore','Import/Export','Laboranalyse'].includes(name)?'Grundgerüst · nicht abgenommen':'Geplant';el.append(title,state);$('module-list').append(el);}
 function renderAuth(){
