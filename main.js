@@ -15,7 +15,7 @@ import {initBackup} from './core/backup-ui.js';
 import {initLab} from './lab/ui.js';
 import {makeTestRecord} from './core/contracts.js';
 import {exists,initialize,unlock} from './core/vault.js';
-import {clearSharedRepository} from './core/repository.js';
+import {clearSharedRepository,repositoryExists,createRepository,openRepository} from './core/repository.js';
 const $=id=>document.getElementById(id);
 const modules=['Hauptdashboard','Tagesdokumentation','Befindenserfassung','Symptomverfolgung','Kalender','Dreimonatsverlauf','Medikamente','Supplementierung','Einflussfaktoren','Labor-Datenintegration','Befunderkennung','OCR/PDF','Parameterkatalog','Befundarchiv','Laboranalyse','Physiologische Simulation','Prognose','Prognosearchiv','Ist-Soll-Abweichung','Adaptives Lernen','Datenqualität','Wissensdatenbank','Modellversionierung','Import/Export','Backup/Restore','Einstellungen/Profile','Modulhilfe','PWA/Updates'];
 let session=null,hasVault=false,busy=false,epoch=0,lastActivity=Date.now(),failedAt=0;
@@ -63,6 +63,16 @@ window.addEventListener('hashchange',async()=>{if(location.hash!=='#vault'){if(s
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lock();});
 window.addEventListener('pagehide',clearSharedRepository);
 const repositoryViews=['daily','calendar','treatment','context','structured-lab','manual-lab','archive-lab','analysis','simulation','settings'];
+function concealModuleVaultControls(){
+  for(const viewId of repositoryViews){
+    const view=$(viewId);if(!view)continue;
+    view.querySelectorAll('input[type="password"]').forEach(input=>{input.hidden=true;input.closest('label')?.setAttribute('hidden','');view.querySelector(`label[for="${input.id}"]`)?.setAttribute('hidden','');});
+    view.querySelectorAll('input[id$="-fiction"]').forEach(input=>{input.hidden=true;input.closest('label')?.setAttribute('hidden','');});
+    view.querySelector('[id$="-unlock"]')?.setAttribute('hidden','');
+    const status=view.querySelector('[id$="-status"]');if(status&&!status.textContent)status.textContent='Tresor auf der Startseite öffnen; danach Profil wählen.';
+  }
+}
+concealModuleVaultControls();
 window.addEventListener('turtlewatch-repository-unlocked',()=>{
   document.body.classList.add('shared-repository-active');
   for(const viewId of repositoryViews){
@@ -91,6 +101,7 @@ $('auth-form').onsubmit=async e=>{
   e.preventDefault();if(busy)return;if(Date.now()-failedAt<1500){setStatus($('vault-message'),'Bitte kurz warten.','warning');return;}
   const pass=$('passphrase').value;$('passphrase').value='';busy=true;$('auth-button').disabled=true;const generation=epoch;
   try{const next=hasVault?await unlock(pass):await initialize(pass);hasVault=true;
+    if(await repositoryExists())await openRepository(pass);else await createRepository(pass);
     if(epoch!==generation||document.hidden){next.lock();return;}session=next;lastActivity=Date.now();setStatus($('vault-message'),'');renderAuth();
   }catch(e){failedAt=Date.now();setStatus($('vault-message'),e.message,'error');try{hasVault=await exists();}catch{}renderAuth();}
   finally{busy=false;$('auth-button').disabled=false;}
