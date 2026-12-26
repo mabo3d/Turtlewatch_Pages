@@ -1,5 +1,6 @@
 import {initAnalysis} from './analysis/ui.js';
 import {initSimulation} from './simulation/ui.js';
+import {initOnboarding} from './onboarding.js';
 import {initCalendar} from './calendar/ui.js';
 import {initContext} from './context/ui.js';
 import {initTreatment} from './treatment/ui.js';
@@ -18,9 +19,10 @@ const $=id=>document.getElementById(id);
 const modules=['Hauptdashboard','Tagesdokumentation','Befindenserfassung','Symptomverfolgung','Kalender','Dreimonatsverlauf','Medikamente','Supplementierung','Einflussfaktoren','Labor-Datenintegration','Befunderkennung','OCR/PDF','Parameterkatalog','Befundarchiv','Laboranalyse','Physiologische Simulation','Prognose','Prognosearchiv','Ist-Soll-Abweichung','Adaptives Lernen','Datenqualität','Wissensdatenbank','Modellversionierung','Import/Export','Backup/Restore','Einstellungen/Profile','Modulhilfe','PWA/Updates'];
 let session=null,hasVault=false,busy=false,epoch=0,lastActivity=Date.now(),failedAt=0;
 function route(){
-  const target=location.hash.slice(1)||'dashboard';const valid=['dashboard','daily','calendar','treatment','context','vault','lab','structured-lab','manual-lab','archive-lab','analysis','simulation','backup','modules','settings'].includes(target)?target:'dashboard';
+  const target=location.hash.slice(1)||'dashboard';const valid=['onboarding','dashboard','daily','calendar','treatment','context','vault','lab','structured-lab','manual-lab','archive-lab','analysis','simulation','backup','modules','settings'].includes(target)?target:'dashboard';
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==valid);
   document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+valid?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.body.classList.toggle('onboarding-mode',valid==='onboarding');
 }
 window.addEventListener('hashchange',route);route();initShell();
 initLab();
@@ -35,6 +37,7 @@ initTreatment();
 initContext();
 initAnalysis();
 initSimulation();
+initOnboarding();
 initHelp();
 for(const name of modules){const el=document.createElement('article'),title=document.createElement('h2'),state=document.createElement('span');title.textContent=name;state.textContent=name==='Physiologische Simulation'?'SARAH · synthetischer Forschungsbetrieb':name==='Laboranalyse'?'Technischer Testbetrieb · Fachprüfung offen':['Hauptdashboard','Tagesdokumentation','Befindenserfassung','Symptomverfolgung','Medikamente','Supplementierung','Einflussfaktoren','Einstellungen/Profile','Modulhilfe','PWA/Updates','Labor-Datenintegration','Befunderkennung','OCR/PDF','Parameterkatalog','Backup/Restore','Import/Export','Laboranalyse'].includes(name)?'Grundgerüst · nicht abgenommen':'Geplant';el.append(title,state);$('module-list').append(el);}
 function renderAuth(){
