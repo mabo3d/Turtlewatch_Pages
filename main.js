@@ -21,7 +21,7 @@ let session=null,hasVault=false,busy=false,epoch=0,lastActivity=Date.now(),faile
 function route(){
   const target=location.hash.slice(1)||'dashboard';const valid=['onboarding','dashboard','daily','calendar','treatment','context','vault','lab','structured-lab','manual-lab','archive-lab','analysis','simulation','backup','modules','settings'].includes(target)?target:'dashboard';
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==valid);
-  document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+valid?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('#primary-nav a, #nav a').forEach(a=>a.getAttribute('href')==='#'+valid?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   document.body.classList.toggle('onboarding-mode',valid==='onboarding');
 }
 window.addEventListener('hashchange',route);route();initShell();
