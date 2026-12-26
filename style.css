@@ -43,6 +43,10 @@ nav a[aria-current=page] .icon { color: var(--cyan); }
 main { width: 100%; max-width: 1440px; padding: var(--space) max(var(--space),env(safe-area-inset-right)) max(var(--space),env(safe-area-inset-bottom)) max(var(--space),env(safe-area-inset-left)); margin: 0 auto; align-self: start; min-width: 0; }
 .view { min-width: 0; }
 .onboarding-mode nav { display: none; }
+.layout > #nav { display: none; }
+#primary-nav { display: flex; flex-direction: column; gap: var(--xs); }
+#primary-nav a { display: flex; align-items: center; min-height: var(--touch); padding: var(--sm); border: var(--border) solid transparent; border-radius: var(--radius); color: var(--muted); text-decoration: none; }
+#primary-nav a:hover, #primary-nav a[aria-current=page] { border-color: var(--accent); color: var(--text); background: var(--active-bg); box-shadow: inset 3px 0 var(--cyan); }
 .onboarding-nav { display: none; }
 .onboarding-mode .onboarding-nav { display: flex; }
 .onboarding-mode .layout { grid-template-columns: minmax(0,1fr); }
